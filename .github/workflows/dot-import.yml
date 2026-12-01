@@ -1,0 +1,79 @@
+name: Import verified DOT asset package
+on:
+  push:
+    branches: [dot-asset-import-20261201]
+    paths:
+      - '.github/workflows/dot-import.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dot-asset-import-20261201
+          fetch-depth: 0
+      - name: Download authorized Drive archive
+        run: |
+          python3 -m pip install --disable-pip-version-check gdown==5.2.0
+          gdown 'https://drive.google.com/uc?id=1u_y9ehn9t4ToSQwyulL7KIS72Vd95Q7z' -O "$RUNNER_TEMP/pandora.zip"
+          echo "46c5f1ddd5e40407c2301931a7e954b71b32a98d2e9561a7962404228aa20d11  $RUNNER_TEMP/pandora.zip" | sha256sum -c -
+      - name: Verify and extract only intended project files
+        run: |
+          python3 - <<'PY'
+          import zipfile, pathlib, os, shutil, struct, json
+          root = pathlib.Path.cwd()
+          allowed = {'assets','src','tests','tools'}
+          standalone = {'README.md','AI_HANDOVER.md','build.py','index.html','.nojekyll','Start_Pandora.cmd'}
+          special = {'.github/workflows/pages.yml'}
+          with zipfile.ZipFile(pathlib.Path(os.environ['RUNNER_TEMP']) / 'pandora.zip') as z:
+              assert z.testzip() is None, 'ZIP CRC failure'
+              files = [x for x in z.infolist() if not x.is_dir()]
+              assert sum(x.file_size for x in files) < 200_000_000
+              models = []
+              for x in files:
+                  p = pathlib.PurePosixPath(x.filename)
+                  assert p.parts[0] == 'PANDORA_GPT' and len(p.parts)>1 and '..' not in p.parts and not p.is_absolute()
+                  rel = pathlib.PurePosixPath(*p.parts[1:])
+                  if rel.parts[0] not in allowed and str(rel) not in standalone | special:
+                      continue
+                  dst = root.joinpath(*rel.parts)
+                  assert dst.resolve().is_relative_to(root.resolve())
+                  dst.parent.mkdir(parents=True, exist_ok=True)
+                  with z.open(x) as src, dst.open('wb') as out:
+                      shutil.copyfileobj(src,out)
+                  if dst.suffix == '.glb':
+                      with dst.open('rb') as f:
+                          magic, version, length = struct.unpack('<4sII',f.read(12))
+                      assert magic == b'glTF' and version == 2 and length == dst.stat().st_size
+                      models.append(dst.name)
+              assert len(models) == len(set(models)) == 76, models
+              expected = set()
+              for name, count in [('manifest.json',42),('flora-manifest.json',12),('world-manifest.json',22)]:
+                  data = json.loads((root/'assets/models'/name).read_text())
+                  assert len(data) == count
+                  for entry in data:
+                      expected.add(entry['id']+'.glb')
+                      assert (root/'assets/models'/(entry['id']+'.glb')).stat().st_size == entry['bytes']
+              assert expected == set(models)
+              assert {p.name for p in (root/'assets/models').glob('*.glb')} == expected
+              print('Verified exact archive SHA-256; all 76 GLBs match manifests and valid GLB headers')
+          PY
+      - name: Rebuild and validate all assets
+        run: |
+          python3 build.py --web
+          node tests/blender-assets.cjs
+          node tests/garden-assets.cjs
+          node tests/world-assets.cjs
+      - name: Commit verified assets to staging branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- assets src tests tools README.md AI_HANDOVER.md build.py index.html .nojekyll Start_Pandora.cmd .github/workflows/pages.yml
+          git diff --cached --stat
+          git commit -m 'Integrate verified 76 DOT Blender assets and scene runtime'
+          git push origin HEAD:dot-asset-import-20261201
+          echo "Verified import commit: $(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
