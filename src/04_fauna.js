@@ -48,7 +48,7 @@ function spawn(s,i){let t=s.type,x=rand(-650,650),z,y;if(air(t)){z=rand(-650,170
 return {s,p:[x,y,z],home:[x,y,z],yaw:rand(0,TAU),pitch:0,roll:0,phase:rand(0,TAU),scale:rand(.85,1.15),speed:0,vel:[0,0,0],state:'漫遊',timer:rand(2,9),target:rand(0,TAU)}}
 for(let s of species)for(let i=0;i<s.count;i++)entities.push(spawn(s,i));
 const human={s:{id:'human',name:'探索者',type:'human',size:1.8,speed:9,color:hex('7398aa')},p:[0,terrain(0,-65),-65],yaw:0,pitch:0,roll:0,phase:0,scale:1,speed:0,vel:[0,0,0],state:'步行'};
-function creature(e,t,rider=false){let s=e.s,k=s.size*e.scale,T=s.type,col=s.color,lit=col.map((x,i)=>mix(x,glow[i],.52)),dark=col.map(x=>x*.48),p=e.p,ph=e.phase, root=mm(tr(...p),mm(ry(-e.yaw),mm(rx(e.pitch*.5),mm(rz(e.roll),sc(k,k,k)))));
+function legacyCreature(e,t,rider=false){let s=e.s,k=s.size*e.scale,T=s.type,col=s.color,lit=col.map((x,i)=>mix(x,glow[i],.52)),dark=col.map(x=>x*.48),p=e.p,ph=e.phase, root=mm(tr(...p),mm(ry(-e.yaw),mm(rx(e.pitch*.5),mm(rz(e.roll),sc(k,k,k)))));
 const ball=(p,sz,c=col,em=0,r=[0,0,0])=>part('ball',root,p,sz,r,c,em),seg=(a,b,r,c=col,em=0)=>segment(root,a,b,r,r,c,em),wing=(p,s,r,c=col,em=.15)=>part('wing',root,p,s,r,c,em);
 function eyes(y,z,x=.12){for(let d of [-1,1]){ball([d*x,y,z],[.036,.032,.035],dark);ball([d*x*1.12,y,z-.01],[.019,.019,.019],glow,1.2)}}
 function markings(y,z,wide=.23){for(let i=0;i<5;i++)for(let d of [-1,1])ball([d*wide*(1-i*.1),y+.03*S(i),z+i*.11],[.022,.025,.055],lit,.65)}
