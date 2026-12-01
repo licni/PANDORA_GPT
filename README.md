@@ -2,7 +2,9 @@
 
 第一版 v0.1：不需伺服器、CDN 或外部模型的單檔 WebGL2 3D 原型。概念來自潘朵拉式異星生態，非官方遊戲。
 
-下載 index.html 後以支援 WebGL2 的瀏覽器開啟。也可在 GitHub Pages 設定 main / root 發布。
+線上網址：https://licni.github.io/PANDORA_GPT/ （須完成 Pages 設定及部署）。
+
+已加入 GitHub Actions 自動打包、瀏覽器測試與發布流程。若 Pages 尚未啟用，在 Settings → Pages → Source 選 GitHub Actions，再執行 Publish PANDORA to GitHub Pages。亦可下載 index.html，以支援 WebGL2 的瀏覽器開啟。
 
 ## 操作
 
