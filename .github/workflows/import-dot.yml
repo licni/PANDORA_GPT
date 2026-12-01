@@ -24,7 +24,7 @@ jobs:
       - name: Download approved archive
         run: |
           python -m pip install gdown
-          gdown --id 1u_y9ehn9t4ToSQwyulL7KIS72Vd95Q7z --output "$RUNNER_TEMP/pandora.zip"
+          gdown 'https://drive.google.com/uc?id=1u_y9ehn9t4ToSQwyulL7KIS72Vd95Q7z' --output "$RUNNER_TEMP/pandora.zip"
           echo "46c5f1ddd5e40407c2301931a7e954b71b32a98d2e9561a7962404228aa20d11  $RUNNER_TEMP/pandora.zip" | sha256sum -c -
       - name: Validate and extract the approved project
         run: |
