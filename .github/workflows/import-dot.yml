@@ -51,7 +51,6 @@ jobs:
               shutil.copytree(src/n,n,dirs_exist_ok=True)
           for n in ['.nojekyll','README.md','AI_HANDOVER.md','Start_Pandora.cmd','build.py','index.html']:
               shutil.copy2(src/n,n)
-          shutil.copy2(src/'.github/workflows/pages.yml','.github/workflows/pages.yml')
           print('Validated all 76 GLBs, total bytes:',sum(p.stat().st_size for p in models))
           PY
           python3 build.py --web
@@ -62,7 +61,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- assets src tests tools .nojekyll README.md AI_HANDOVER.md Start_Pandora.cmd build.py index.html .github/workflows/pages.yml
+          git add -- assets src tests tools .nojekyll README.md AI_HANDOVER.md Start_Pandora.cmd build.py index.html
           git diff --cached --stat
           git commit -m "Integrate 76 verified DOT Blender models and web world"
           git push origin HEAD:main
