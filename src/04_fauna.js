@@ -1,0 +1,72 @@
+const species=[
+['vaerun','翼龍座騎','Vaerun','fly',5,44,'538dbe',1,6,'四肢、寬大翼膜與分叉尾羽，適合騎乘'],
+['rilak','暮光飛鳥','Rilak','fly',1.5,24,'d99b52',0,20,'橙金翼膜，群飛'],
+['sylath','絲帶飛鳥','Sylath','fly',2.1,31,'b778d5',0,8,'狹長翅膀及流動尾絲'],
+['nemeth','浮空水母','Nemeth','float',3,8,'a8a3ff',0,9,'透明傘狀體與發光觸鬚'],
+['thalor','天空魟魚','Thalor','rayfly',9,28,'4287d8',1,5,'廣闊翼膜，緩慢滑翔'],
+['karveth','峭壁獵鷹','Karveth','fly',4,42,'8a764e',1,4,'彎喙與骨冠，峭壁巡邏'],
+['veltharon','天空霸主','Veltharon','fly',25,67,'b85b3b',1,2,'巨型雙翼掠食者，巡遊高空'],
+['nimbora','雲海巨鯨','Nimbora','whalefly',62,22,'4b8dbe',1,2,'巨大流線身體，低頻擺尾'],
+['gravethorn','骨甲獵獸','Gravethorn','fly',11,38,'827b69',1,3,'骨質背刺與鉤爪'],
+['shadowkel','暗影翼獸','Shadowkel','fly',6,43,'7a438b',1,4,'紫色翼膜、伏擊型獵食者'],
+['thraesk','雷暴飛龍','Thraesk','serpentfly',24,53,'5576bc',1,2,'長蛇形體，多組發光翼鰭'],
+['skydragon','天空巨龍','Sky Dragon','fly',35,55,'a56286',1,1,'極稀有巨龍，寬翼長尾'],
+['veyrath','長頸森林巨獸','Veyrath','longneck',12,9,'64858a',1,5,'長頸、六足與背部光鰭'],
+['tharel','六足草食獸','Tharel','walk',5,13,'6c9b81',1,12,'六足成群、低重心'],
+['korun','重甲犀獸','Korun','armor',7,10,'8b9485',1,6,'厚重甲板及巨大前角'],
+['sarnex','森林獵獸','Sarnex','predator',4.5,22,'4b637a',1,6,'六足掠食者，低伏長尾'],
+['neravi','發光角鹿','Neravi','deer',4,19,'aa9874',1,12,'分枝發光角與細長腿'],
+['urrik','掘地獸','Urrik','armor',1.4,7,'96735c',0,10,'小型甲背與掘地足'],
+['direhorse','六足座騎','Hexapod','walk',4,26,'426c9d',1,10,'修長頸部、六足，地面快速座騎'],
+['titan','森林泰坦','Titan','longneck',28,7,'778a73',1,2,'巨大森林草食生物'],
+['sailback','脊帆奔跑獸','Sailback','deer',6,28,'cb8152',1,7,'橙色背帆'],
+['crawler','多足森林獵蟲','Crawler','bug',1.4,11,'8d69a5',0,10,'節肢與感應觸角'],
+['beetle','水晶甲蟲','Crystal Beetle','bug',.65,5,'737bdb',0,12,'硬殼晶體、發光背部'],
+['moth','發光飛蛾','Lumicave Moth','fly',.45,9,'ba85ed',0,16,'透明小翼、夜間群飛'],
+['amphi','河岸兩棲獸','Amphibian','amphi',3,14,'468f8f',1,8,'腳蹼與長尾，水陸皆可'],
+['veilkhar','海洋巨鯨','Veilkhar','whale',56,22,'4776a9',1,3,'巨大濾食者、藍色發光紋路'],
+['stormdrake','雷電海龍','Stormdrake','serpent',24,37,'3d8da7',1,3,'發光蛇形身體、長鰭'],
+['reefstrider','礁岩巨獸','Reefstrider','seacrab',10,7,'799792',1,5,'海床六足甲殼生物'],
+['lumenray','光翼魟魚','Lumenray','ray',14,25,'786cd2',1,6,'寬大半透明翼鰭'],
+['coralbastion','珊瑚巨龜','Coralbastion','turtle',22,9,'4d8f83',1,3,'背負共生珊瑚群落'],
+['tharak','遠洋獵食者','Tharak','fish',8,32,'527d95',1,7,'流線身體與尖銳頭部'],
+['glassdrifter','玻璃水母','Glassdrifter','jelly',2,5,'93a0ff',0,12,'半透明傘體、長觸手'],
+['reefstalker','虹彩礁魚','Reef Stalker','fish',1.3,12,'e6a04e',0,22,'虹彩條紋與細長魚鰭'],
+['crystalcrab','水晶背甲蟹','Crystalback','seacrab',2,6,'7789c9',0,10,'晶狀甲板、多節肢體'],
+['ribbonfish','絲帶魚群','Vayalith','fish',2,17,'6299dc',0,36,'群游的流線魚類'],
+['nayra','遠洋魟魚','Nayra','ray',7,20,'5bb9c5',1,7,'成群滑游'],
+['kelith','共生小魚','Kelith','fish',.5,9,'7bd8dd',0,48,'小型群游魚'],
+['zherel','管水母群','Zherel','serpent',12,5,'cc86ee',0,4,'長鏈狀發光體'],
+['lurserpent','深淵誘光巨蛇','Lure Serpent','serpent',12,20,'735b9d',1,3,'深海發光誘餌'],
+['ceph','翼膜頭足類','Cephalopod','jelly',4,9,'9d6ce2',0,8,'多觸鬚與大型膜翼'],
+['ventcrab','深海熱泉獸','Vent Scavenger','seacrab',3,5,'b68865',0,6,'海床長足與發光甲殼'],
+['abyssjelly','深淵水母','Abyss Jelly','jelly',5,5,'587ce1',0,6,'幽藍囊體與觸鬚']
+].map(([id,name,en,type,size,speed,color,mount,count,desc])=>({id,name,en,type,size,speed,color:hex(color),mount:!!mount,count,desc}));
+const SpeciesRegistry=new Map(species.map(s=>[s.id,s])),entities=[];
+const air=t=>['fly','float','rayfly','whalefly','serpentfly'].includes(t),sea=t=>['fish','whale','ray','serpent','jelly','seacrab','turtle'].includes(t),land=t=>!air(t)&&!sea(t);
+function spawn(s,i){let t=s.type,x=rand(-650,650),z,y;if(air(t)){z=rand(-650,170);y=rand(65,290)+(s.size>20?90:0)}else if(sea(t)){z=rand(190,790);let floor=terrain(x,z);y=t==='seacrab'?floor+s.size*.35:rand(floor+s.size*.45,-s.size*.28);if(s.id.startsWith('abyss')||s.id==='lurserpent'||s.id==='ventcrab')y=Math.max(floor+s.size*.3,-100)}else{z=rand(-650,-25);y=terrain(x,z)}if(s.id==='direhorse'&&i===0){x=10;z=-65;y=terrain(x,z)}if(s.id==='vaerun'&&i===0){x=-16;z=-85;y=terrain(x,z)+12}
+return {s,p:[x,y,z],home:[x,y,z],yaw:rand(0,TAU),pitch:0,roll:0,phase:rand(0,TAU),scale:rand(.85,1.15),speed:0,vel:[0,0,0],state:'漫遊',timer:rand(2,9),target:rand(0,TAU)}}
+for(let s of species)for(let i=0;i<s.count;i++)entities.push(spawn(s,i));
+const human={s:{id:'human',name:'探索者',type:'human',size:1.8,speed:9,color:hex('7398aa')},p:[0,terrain(0,-65),-65],yaw:0,pitch:0,roll:0,phase:0,scale:1,speed:0,vel:[0,0,0],state:'步行'};
+function creature(e,t,rider=false){let s=e.s,k=s.size*e.scale,T=s.type,col=s.color,lit=col.map((x,i)=>mix(x,glow[i],.52)),dark=col.map(x=>x*.48),p=e.p,ph=e.phase, root=mm(tr(...p),mm(ry(-e.yaw),mm(rx(e.pitch*.5),mm(rz(e.roll),sc(k,k,k)))));
+const ball=(p,sz,c=col,em=0,r=[0,0,0])=>part('ball',root,p,sz,r,c,em),seg=(a,b,r,c=col,em=0)=>segment(root,a,b,r,r,c,em),wing=(p,s,r,c=col,em=.15)=>part('wing',root,p,s,r,c,em);
+function eyes(y,z,x=.12){for(let d of [-1,1]){ball([d*x,y,z],[.036,.032,.035],dark);ball([d*x*1.12,y,z-.01],[.019,.019,.019],glow,1.2)}}
+function markings(y,z,wide=.23){for(let i=0;i<5;i++)for(let d of [-1,1])ball([d*wide*(1-i*.1),y+.03*S(i),z+i*.11],[.022,.025,.055],lit,.65)}
+function tail(start,length,amp=.16,count=8){let old=start;for(let i=1;i<=count;i++){let f=i/count,q=[start[0]+S(ph*.9-f*5)*amp*f,start[1]+.04*S(ph-f*3)*f,start[2]+length*f];seg(old,q,.095*(1-f)+.012,col);if(i%2===0)ball(q,[.025,.027,.035],lit,.6);old=q}return old}
+if(T==='human'){ball([0,.62,0],[.16,.24,.105],col);ball([0,.88,-.01],[.095,.115,.09],col);for(let d of [-1,1]){let a=S(ph+d*PI)*.13;seg([d*.07,.48,0],[d*.085,.24,a],.047,dark);seg([d*.085,.24,a],[d*.085,.035,-a],.041,dark);seg([d*.16,.74,0],[d*.22,.50,-a],.037,col)}return}
+if(T==='float'||T==='jelly'){let pulse=1+.09*S(ph);part('cap',root,[0,0,0],[.45*pulse,.64,.45*pulse],[0,0,0],col,.7);ball([0,.08,0],[.19,.13,.19],lit,1);for(let i=0;i<10;i++){let a=i*TAU/10,old=[C(a)*.34,0,S(a)*.34];for(let j=1;j<=7;j++){let q=[C(a)*(.34+.055*S(ph+j*.7)), -j*.095,S(a)*(.34+.07*C(ph+j*.6))];seg(old,q,.012,lit,.9);old=q}}return}
+if(T==='serpent'||T==='serpentfly'){let old=[0,0,-.43];ball(old,[.105,.10,.19],col);eyes(.065,-.53,.082);for(let i=1;i<=18;i++){let f=i/18,q=[.13*S(ph*.8-f*8)*f,.045*C(ph-f*5)*f,-.43+f*1.22];ball(q,[.10*(1-f)+.017,.085*(1-f)+.015,.065],i%3===0?lit:col,i%3===0?.55:0);seg(old,q,.08*(1-f)+.012,col);if(i%3===0)for(let d of [-1,1])wing(q,[d*.22*(1-f)+d*.04,.20,.25],[0,0,d*S(ph-i)*.25],lit,.45);old=q}return}
+if(['fly','rayfly','whalefly','fish','ray','whale','turtle'].includes(T)){let ray=T.includes('ray'),whale=T.includes('whale'),fly=air(T),turtle=T==='turtle';let b=ray?.13:whale?.17:turtle?.25:.125;
+ball([0,0,0],[b,whale?.17:ray?.065:.12,whale?.47:.36],col);ball([0,.025,-.30],[b*.68,b*.60,whale?.24:.17],col);ball([0,-.025,-.39],[b*.48,b*.3,.18],dark);eyes(.05,-.36,b*.7);markings(.02,-.18,b*.86);
+if(turtle){ball([0,.08,.04],[.28,.21,.34],dark);for(let i=0;i<7;i++){let a=i*TAU/7;ball([C(a)*.15,.25,S(a)*.19],[.06,.07,.06],i%2?pink:glow,.65)}} 
+let flap=S(ph)*(fly?.52:ray?.28:.20);for(let d of [-1,1]){let span=ray?.54:fly?.61:whale?.25:turtle?.24:.16;wing([d*b*.62,0,-.04],[d*span,.42,ray?.72:fly?.63:.31],[0,0,d*flap],fly?lit:col,.32);if(fly&&!ray&&!whale&&s.size>3)wing([d*.06,-.015,.17],[d*.24,.25,.24],[0,0,d*flap*.7],col,.2);if(turtle)wing([d*.14,-.02,.21],[d*.19,.2,.22],[0,0,d*flap],lit,.15)}
+let end=tail([0,0,.25],whale?.4:fly?.62:.36,whale?.10:.14,7);if(whale||ray)for(let d of [-1,1])wing(end,[d*.24,.14,.23],[0,0,d*.13],lit,.30);else if(!fly)part('tail',root,end,[.6,.20,.18],[0,0,S(ph)*.18],lit,.3);if(!ray&&!whale)wing([0,.09,.04],[.16,.14,.26],[0,0,PI/2],lit,.25);if(rider){ball([0,.17,0],[.055,.10,.045],hex('90a8a8'));ball([0,.29,-.02],[.038,.04,.038],hex('90a8a8'))}return}
+let crab=T==='seacrab'||T==='bug',long=T==='longneck',armor=T==='armor'||crab,deer=T==='deer',pred=T==='predator',amphi=T==='amphi',h=crab?.21:long?.34:deer?.37:.29,b=crab?.28:armor?.22:.15,bl=crab?.25:.32;
+ball([0,h,0],[b,armor?.18:.13,bl],col);if(armor)for(let i=0;i<5;i++)ball([0,h+.10,-.2+i*.1],[b*.92,.12,.09],i%2?dark:lit,.12);
+let hy=long?.88:deer?.59:h+.07;seg([0,h,-.19],[0,hy-.02,-.35],long?.07:.085,col);ball([0,hy,-.37],[.10,.09,.15],col);ball([0,hy-.025,-.48],[.07,.04,.095],dark);eyes(hy+.025,-.43,.08);markings(h,-.12,b*.91);
+for(let i=0;i<(crab?4:3);i++)for(let d of [-1,1]){let z=-.23+i*(crab?.15:.22),a=S(ph+i*2.1+(d===1?0:PI)),stride=e.speed>.3?.13:0,hip=[d*b*.82,h-.015,z],knee=[d*(crab?.35:b*.95),h*.52+Math.max(0,a)*stride,z+a*stride],foot=[d*(crab?.43:b*1.13),Math.max(.02,a*stride*.56),z-a*stride];seg(hip,knee,crab?.028:.042,col);seg(knee,foot,crab?.022:.032,dark);ball(foot,[.041,.025,.057],dark)}
+if(deer){for(let d of [-1,1]){let a=[d*.055,hy+.055,-.32],b=[d*.15,hy+.24,-.29];seg(a,b,.014,lit,.8);for(let i=0;i<3;i++)seg(mixPoint(a,b,.45+i*.2),[d*(.20+i*.03),hy+.15+i*.055,-.23+i*.055],.011,lit,.8)}}
+if(armor||pred)for(let i=0;i<5;i++){let z=-.22+i*.105;seg([0,h+.12,z],[0,h+.22+(i%2)*.04,z+.035],.035,lit,.35)}if(armor)seg([0,hy,-.48],[0,hy+.06,-.63],.05,lit,.1);
+tail([0,h,.25],pred?.60:amphi?.65:.22,.10,5);if(rider){ball([0,h+.22,-.04],[.065,.12,.05],hex('8eb8bb'));ball([0,h+.37,-.06],[.043,.045,.04],hex('8eb8bb'))}
+}
+function mixPoint(a,b,t){return a.map((x,i)=>mix(x,b[i],t))}
