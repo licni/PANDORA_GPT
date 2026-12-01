@@ -38,3 +38,13 @@ WebGPU directional depth shadow map with PCF; HDR post-process depth-neighbor AO
 
 ## v0.6.0 獨立模型資產
 八個 GLB 實體檔與 manifest，匯出器修正邊界法線；含 PBR 材質參數與頂點色，節點旋轉動畫，非蒙皮骨架。04b_assets.js 解析本專案 GLB 子集並上傳現有 WebGPU/WebGL2 mesh API，分件動畫與遊戲控制共用原實體。網頁首次啟動後逐一載入，失敗使用原程序化模型。build.py 內嵌模型；GitHub 原始 index.html 另可由同源 assets 載入。未實作一般 glTF 貼圖／骨架匯入與電影級雕刻。 
+
+## Blender 生物發光資產
+
+GLB 使用頂點色及 KHR_materials_emissive_strength；網頁讀取 extras.em / pulseMode，
+以 render group 和個體位置錯開動畫。水母類的 tendril0–7 屬於分件；非骨架形變。
+Blender 資產產出：`blender -b --python tools/build_blender_fauna.py -- . /path/to/output`。
+輸出資料夾給出 .blend、42 GLB 與 manifest，可按需替換專案資產。
+
+## DOT 76 模型整合
+最新 Terrain_and_Ruins 包已包含另外兩包全部 GLB，重複檔案 SHA-256 完全一致。保留 76 個原始模型，總 127,800,648 bytes，4,589,388 triangles（資產合計，不是單幀）。42 fauna、12 flora、22 environment；55 個動畫資產，無內嵌影像貼圖或 skin。修正曲面邊界法線、選擇生物立即排隊載入、HUD 模型診斷及 HTTP 瀏覽器驗收腳本。三套 Node 資產測試通過。此環境 Chromium 導覽受管理政策阻擋，因此未完成實際 GPU 畫面驗收。GitHub 尚未接收素材，Windows 發布腳本可在使用者確認後進行普通 commit/push。

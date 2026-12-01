@@ -1,0 +1,200 @@
+[
+  {
+    "id": "env_lifetree",
+    "name": "Tree of Life",
+    "name_zh": "生命之樹",
+    "habitat": "forest",
+    "bytes": 6722944,
+    "triangles": 234972,
+    "path": "assets/models/env_lifetree.glb"
+  },
+  {
+    "id": "env_buttresstree",
+    "name": "Buttress Giant",
+    "name_zh": "板根巨木",
+    "habitat": "forest",
+    "bytes": 5068652,
+    "triangles": 176012,
+    "path": "assets/models/env_buttresstree.glb"
+  },
+  {
+    "id": "env_rootbridge",
+    "name": "Root Bridge",
+    "name_zh": "天然樹根橋",
+    "habitat": "forest",
+    "bytes": 3525016,
+    "triangles": 132192,
+    "path": "assets/models/env_rootbridge.glb"
+  },
+  {
+    "id": "env_vinecurtain",
+    "name": "Hanging Vines",
+    "name_zh": "垂枝光藤",
+    "habitat": "forest",
+    "bytes": 339488,
+    "triangles": 11424,
+    "path": "assets/models/env_vinecurtain.glb"
+  },
+  {
+    "id": "env_mossboulder",
+    "name": "Moss Boulder",
+    "name_zh": "苔岩",
+    "habitat": "forest",
+    "bytes": 607356,
+    "triangles": 21480,
+    "path": "assets/models/env_mossboulder.glb"
+  },
+  {
+    "id": "env_mushroomlog",
+    "name": "Fungal Log",
+    "name_zh": "菌菇倒木",
+    "habitat": "forest",
+    "bytes": 1032424,
+    "triangles": 36464,
+    "path": "assets/models/env_mushroomlog.glb"
+  },
+  {
+    "id": "env_basalt",
+    "name": "Basalt Columns",
+    "name_zh": "玄武岩柱",
+    "habitat": "waterfall",
+    "bytes": 276452,
+    "triangles": 9540,
+    "path": "assets/models/env_basalt.glb"
+  },
+  {
+    "id": "env_rivenarch",
+    "name": "Eroded Arch",
+    "name_zh": "侵蝕石拱",
+    "habitat": "waterfall",
+    "bytes": 759068,
+    "triangles": 29280,
+    "path": "assets/models/env_rivenarch.glb"
+  },
+  {
+    "id": "env_waterfall",
+    "name": "Braided Falls",
+    "name_zh": "分流瀑布",
+    "habitat": "waterfall",
+    "bytes": 1321984,
+    "triangles": 49588,
+    "path": "assets/models/env_waterfall.glb"
+  },
+  {
+    "id": "env_cascade",
+    "name": "Stepped Cascade",
+    "name_zh": "岩階溪流",
+    "habitat": "waterfall",
+    "bytes": 1743672,
+    "triangles": 66148,
+    "path": "assets/models/env_cascade.glb"
+  },
+  {
+    "id": "env_crystalvein",
+    "name": "Crystal Vein",
+    "name_zh": "晶脈岩",
+    "habitat": "waterfall",
+    "bytes": 307312,
+    "triangles": 11430,
+    "path": "assets/models/env_crystalvein.glb"
+  },
+  {
+    "id": "env_tidepool",
+    "name": "Tidal Pool",
+    "name_zh": "潮池岩盆",
+    "habitat": "coast",
+    "bytes": 843860,
+    "triangles": 32592,
+    "path": "assets/models/env_tidepool.glb"
+  },
+  {
+    "id": "env_driftwood",
+    "name": "Driftwood",
+    "name_zh": "海岸浮木",
+    "habitat": "coast",
+    "bytes": 349884,
+    "triangles": 12776,
+    "path": "assets/models/env_driftwood.glb"
+  },
+  {
+    "id": "env_seastack",
+    "name": "Sea Stack",
+    "name_zh": "海蝕岩柱",
+    "habitat": "coast",
+    "bytes": 529228,
+    "triangles": 20700,
+    "path": "assets/models/env_seastack.glb"
+  },
+  {
+    "id": "env_shellbank",
+    "name": "Shell Bank",
+    "name_zh": "貝殼礫灘",
+    "habitat": "coast",
+    "bytes": 939832,
+    "triangles": 36728,
+    "path": "assets/models/env_shellbank.glb"
+  },
+  {
+    "id": "env_shipwreck",
+    "name": "Ribbed Shipwreck",
+    "name_zh": "肋骨沉船",
+    "habitat": "wreck",
+    "bytes": 2275284,
+    "triangles": 76624,
+    "path": "assets/models/env_shipwreck.glb"
+  },
+  {
+    "id": "env_anchor",
+    "name": "Rusted Anchor",
+    "name_zh": "鏽蝕船錨",
+    "habitat": "wreck",
+    "bytes": 414672,
+    "triangles": 14074,
+    "path": "assets/models/env_anchor.glb"
+  },
+  {
+    "id": "env_cargo",
+    "name": "Sunken Cargo",
+    "name_zh": "沉沒貨櫃",
+    "habitat": "wreck",
+    "bytes": 334384,
+    "triangles": 10140,
+    "path": "assets/models/env_cargo.glb"
+  },
+  {
+    "id": "env_mechwreck",
+    "name": "Overgrown Mech",
+    "name_zh": "藤蔓覆蓋的廢棄機甲",
+    "habitat": "relic",
+    "bytes": 1510264,
+    "triangles": 48516,
+    "path": "assets/models/env_mechwreck.glb"
+  },
+  {
+    "id": "env_relicgate",
+    "name": "Rootbound Gate",
+    "name_zh": "被樹根撐開的遺跡門",
+    "habitat": "relic",
+    "bytes": 985176,
+    "triangles": 35948,
+    "path": "assets/models/env_relicgate.glb"
+  },
+  {
+    "id": "env_cables",
+    "name": "Broken Cables",
+    "name_zh": "斷纜與殘骸",
+    "habitat": "relic",
+    "bytes": 164692,
+    "triangles": 5248,
+    "path": "assets/models/env_cables.glb"
+  },
+  {
+    "id": "env_ventcluster",
+    "name": "Hydrothermal Vents",
+    "name_zh": "深海熱泉群",
+    "habitat": "wreck",
+    "bytes": 1201916,
+    "triangles": 44472,
+    "path": "assets/models/env_ventcluster.glb"
+  }
+]

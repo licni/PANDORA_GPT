@@ -1,0 +1,110 @@
+[
+  {
+    "id": "flora_dreamflower",
+    "name": "Dreamflower",
+    "name_zh": "夢光花",
+    "habitat": "coast",
+    "bytes": 1571652,
+    "triangles": 54640,
+    "path": "assets/models/flora_dreamflower.glb"
+  },
+  {
+    "id": "flora_glowcap",
+    "name": "Glowcap Lantern",
+    "name_zh": "吊燈傘菌",
+    "habitat": "forest",
+    "bytes": 2160944,
+    "triangles": 86420,
+    "path": "assets/models/flora_glowcap.glb"
+  },
+  {
+    "id": "flora_hungerbloom",
+    "name": "Hungerbloom",
+    "name_zh": "赤焰捕食花",
+    "habitat": "forest",
+    "bytes": 1369160,
+    "triangles": 47286,
+    "path": "assets/models/flora_hungerbloom.glb"
+  },
+  {
+    "id": "flora_sporelantern",
+    "name": "Spore Lantern",
+    "name_zh": "孢子燈樹",
+    "habitat": "forest",
+    "bytes": 1501948,
+    "triangles": 57450,
+    "path": "assets/models/flora_sporelantern.glb"
+  },
+  {
+    "id": "flora_spiralfern",
+    "name": "Spiral Fern",
+    "name_zh": "藍脈螺旋蕨",
+    "habitat": "forest",
+    "bytes": 1272352,
+    "triangles": 44246,
+    "path": "assets/models/flora_spiralfern.glb"
+  },
+  {
+    "id": "flora_tidegrass",
+    "name": "Tidegrass",
+    "name_zh": "潮汐絲草",
+    "habitat": "coast",
+    "bytes": 661524,
+    "triangles": 23356,
+    "path": "assets/models/flora_tidegrass.glb"
+  },
+  {
+    "id": "flora_lumenbloom",
+    "name": "Lumenbloom Coral",
+    "name_zh": "流光花珊瑚",
+    "habitat": "reef",
+    "bytes": 2765172,
+    "triangles": 92154,
+    "path": "assets/models/flora_lumenbloom.glb"
+  },
+  {
+    "id": "flora_anemothorn",
+    "name": "Anemothorn",
+    "name_zh": "刺冠海葵",
+    "habitat": "reef",
+    "bytes": 848248,
+    "triangles": 33184,
+    "path": "assets/models/flora_anemothorn.glb"
+  },
+  {
+    "id": "flora_lacefan",
+    "name": "Lace Sea Fan",
+    "name_zh": "網脈扇珊瑚",
+    "habitat": "reef",
+    "bytes": 2996928,
+    "triangles": 106692,
+    "path": "assets/models/flora_lacefan.glb"
+  },
+  {
+    "id": "flora_shelfcoral",
+    "name": "Shelf Coral",
+    "name_zh": "層盤珊瑚",
+    "habitat": "reef",
+    "bytes": 3498724,
+    "triangles": 121208,
+    "path": "assets/models/flora_shelfcoral.glb"
+  },
+  {
+    "id": "flora_tubecoral",
+    "name": "Chimney Coral",
+    "name_zh": "青光煙囪珊瑚",
+    "habitat": "deep",
+    "bytes": 1884364,
+    "triangles": 70680,
+    "path": "assets/models/flora_tubecoral.glb"
+  },
+  {
+    "id": "flora_veilkelp",
+    "name": "Veil Kelp",
+    "name_zh": "幽光帶藻",
+    "habitat": "reef",
+    "bytes": 577488,
+    "triangles": 22188,
+    "path": "assets/models/flora_veilkelp.glb"
+  }
+]
