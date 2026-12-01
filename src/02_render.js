@@ -34,13 +34,24 @@ profileMesh('rayBody',[[-.44,.008,.013,0],[-.28,.095,.043,0],[-.10,.165,.067,0],
 profileMesh('beastBody',[[-.42,.016,.024,.02],[-.30,.105,.10,.04],[-.16,.175,.14,.025],[.02,.155,.12,0],[.18,.16,.135,-.01],[.32,.10,.09,0],[.40,.025,.025,0]]);
 profileMesh('beastHead',[[-.22,.006,.009,-.02],[-.16,.065,.043,-.01],[-.06,.086,.065,.012],[.06,.10,.095,.02],[.15,.06,.063,0],[.21,.025,.025,0]]);
 profileMesh('tailCurve',[[0,.067,.06,0],[.13,.053,.044,0],[.28,.035,.032,0],[.48,.019,.019,0],[.69,.006,.009,0],[.82,.001,.001,0]]);
-const materialId=name=>name==='terrain'?1:name==='rock'||name.startsWith('island')?2:name==='bark'||name==='tube'?3:['foliage','leaf','frond'].includes(name)?4:['raptorBody','whaleBody','fishBody','rayBody','beastBody','beastHead','tailCurve'].includes(name)?5:['wing','cap','petal','ribbon','tail'].includes(name)?6:0;
+gridMesh('stoneArch',72,18,(u,w)=>{let a=u*PI,b=w*TAU,r=(1+.12*S(a*13+b*4)+.06*C(a*23-b*7));let radial=.13*r*C(b),thick=.18*r*S(b);return [(1+radial)*C(a),.98*S(a)+radial*S(a),thick+.07*S(a*5),.83+.17*C(a*8+b),.87+.13*S(a*11),.90+.10*C(b*3)]});
+gridMesh('cliffColumn',28,24,(u,w)=>{let a=u*TAU,r=(.8+.18*S(a*7+w*3)+.12*C(a*11-w*5))*(1-.25*w);return [r*C(a)+.12*S(w*6),w,r*S(a)+.09*C(w*5)]});
+gridMesh('fern',20,12,(u,w)=>{let x=(u*2-1)*.38*S(w*PI)*(.45+.55*Math.abs(S(w*PI*11)));return [x,.22*S(w*PI)+.1*w,w,.64+.36*w,.8+.2*C(u*PI),.66+.34*w]});
+gridMesh('flowerCup',36,18,(u,w)=>{let a=u*TAU,r=w*(.78+.22*S(a*7));return [r*C(a),.55*w*w+.08*S(a*7)*w,r*S(a),.8+.2*S(a*7),.75+.25*w,1]});
+gridMesh('waterfall',12,48,(u,w)=>{let x=(u-.5)*(1+.24*w),y=-w,z=.035*S(w*14+u*7)+.02*C(u*17);return [x,y,z,.78+.22*S(u*28+w*15),.86+.14*S(u*19),1]});
+gridMesh('spore',8,6,(u,w)=>{let a=u*TAU,b=w*PI;return [S(b)*C(a),C(b),S(b)*S(a)]});
+gridMesh('wingBone',36,20,(u,w)=>{let lead=-.44*S(u*PI*.84)+.18*u,trail=(.56+.09*S(u*PI*5))*(1-u)**.58+.1*u;let z=mix(lead,trail,w),vein=.66+.34*Math.abs(C((w-u*.12)*PI*5));return [u,.18*S(u*PI)*S(w*PI)+.055*S(u*PI*2),z,vein,.72+.28*vein,.76+.24*S(w*PI)]});
+gridMesh('horn',18,18,(u,w)=>{let a=u*TAU,r=.17*(1-w)**.75+.002;return [r*C(a)+.28*w*w,w,r*S(a)-.15*w*w]});
+gridMesh('tentacle',12,32,(u,w)=>{let a=u*TAU,r=.05*(1-w)+.004;return [.10*S(w*5)+r*C(a),-w,.065*C(w*6)+r*S(a)]});
+gridMesh('serpentBody',28,72,(u,w)=>{let a=u*TAU,r=(.11*(1-w)**.65+.008)*(.85+.15*S(w*PI));return [r*C(a),r*.78*S(a),-.48+w*1.38,.73+.27*S(w*PI*15)**2,.78+.22*C(a*2)**2,1]});
+gridMesh('shell',36,24,(u,w)=>{let a=u*TAU,b=w*PI*.5,r=S(b);return [r*C(a),C(b)*(.83+.12*S(a*8)*S(b)),r*S(a),.75+.25*C(a*8+b*8)**2,.75+.25*S(a*8)**2,.82+.18*C(b*13)**2]});
+const materialId=name=>name==='terrain'?1:['rock','stoneArch','cliffColumn'].includes(name)||name.startsWith('island')?2:name==='bark'||name==='tube'?3:['foliage','leaf','frond','fern'].includes(name)?4:['raptorBody','whaleBody','fishBody','rayBody','beastBody','beastHead','tailCurve','serpentBody','shell','horn','tentacle'].includes(name)?5:['wing','wingBone','cap','petal','ribbon','tail','flowerCup'].includes(name)?6:name==='waterfall'?7:name==='spore'?8:0;
 function place(name,m,color=[1,1,1],em=0,staticObj=false){let arr=meshes[name][staticObj?'static':'dynamic'];arr.push(...m,...color,em)}
 function part(name,root,p,s,r,color,em=0,stat=false){place(name,mm(root,xf(p,s,r)),color,em,stat)}
 function segment(root,a,b,r1,r2,color,em=0,stat=false){let d=sub(b,a),l=len(d);if(l<.0001)return;let y=unit(d),x=unit(cross(y,Math.abs(y[1])>.9?[0,0,1]:[0,1,0])),z=cross(x,y);let m=[...mul(x,r1),0,...mul(y,l),0,...mul(z,r2),0,...a,1];place(stat&&l>4?'bark':'tube',mm(root,m),color,em,stat)}
 let visibilityKey=null;
 function updateVisibility(cam,d,aspect){let now=[...cam.p,cam.yaw,cam.pitch,cam.fov,quality,aspect];if(visibilityKey&&Math.hypot(now[0]-visibilityKey[0],now[1]-visibilityKey[1],now[2]-visibilityKey[2])<12&&Math.abs(now[3]-visibilityKey[3])<.13&&Math.abs(now[4]-visibilityKey[4])<.13&&now[5]===visibilityKey[5]&&now[6]===visibilityKey[6]&&now[7]===visibilityKey[7])return;visibilityKey=now;
-let distance=[200,360,570][quality],cone=Math.cos(Math.atan(Math.tan(cam.fov/2)*Math.hypot(1,aspect))+.24);
+let distance=[180,320,480,690][quality],cone=Math.cos(Math.atan(Math.tan(cam.fov/2)*Math.hypot(1,aspect))+.24);
 for(let [name,m] of Object.entries(meshes)){if(name==='terrain'||name==='water'||name.startsWith('island')){m.visible=m.static;continue}let a=m.static,out=[];for(let i=0;i<a.length;i+=20){let x=a[i+12]-cam.p[0],y=a[i+13]-cam.p[1],z=a[i+14]-cam.p[2],r=Math.max(Math.hypot(a[i],a[i+1],a[i+2]),Math.hypot(a[i+4],a[i+5],a[i+6]),Math.hypot(a[i+8],a[i+9],a[i+10])),l=Math.hypot(x,y,z);if(l>distance+2*r)continue;if(l>25+2*r&&x*d[0]+y*d[1]+z*d[2]<l*cone-2*r)continue;for(let j=0;j<20;j++)out.push(a[i+j]);}m.visible=out;}}
 function drawMesh(m){let a=m.visible||m.static,n=(a.length+m.dynamic.length)/20;if(!n)return;let data=new Float32Array(n*20);data.set(a);data.set(m.dynamic,a.length);gl.bindVertexArray(m.vao);gl.bindBuffer(gl.ARRAY_BUFFER,m.inst);gl.bufferData(gl.ARRAY_BUFFER,data,gl.DYNAMIC_DRAW);gl.drawElementsInstanced(gl.TRIANGLES,m.count,gl.UNSIGNED_INT,0,n)}
 if(gl){gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);gl.clearDepth(1);}

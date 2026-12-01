@@ -19,11 +19,24 @@ for(let j=0;j<30;j++){let t=rand(0,TAU),rr=r*rand(.12,.78),xx=x+C(t)*rr,zz=z+S(t
 for(let j=0;j<7;j++){let t=j*TAU/7,xx=x+C(t)*r*.89,zz=z+S(t)*r*.89;segment(ident(),[xx,y-3,zz],[xx+rand(-4,4),y-h*.55,zz+rand(-4,4)],.7,.7,leaf,.12,true)}
 for(let j=0;j<8;j++){let t=j*TAU/8+rand(-.3,.3),rr=r*rand(.46,.86);part('rock',ident(),[x+C(t)*rr,y-h*rand(.19,.42),z+S(t)*rr],[r*rand(.12,.22),h*rand(.21,.42),r*rand(.13,.25)],[rand(-.22,.22),t,rand(-.35,.35)],stone,0,true)}
 let fx=x+r*.89,fz=z+rand(-.2,.2)*r,fy=y+2;falls.push([fx,fy,fz,Math.max(30,fy-terrain(fx,fz))]);}
-for(let i=0;i<5;i++){let x=-430+i*195,z=-445;let y=terrain(x,z);for(let j=0;j<12;j++){let a=j/11*PI,rx=x+C(a)*24,yy=y+S(a)*35;part('rock',ident(),[rx,yy,z],[8,10,9],[0,0,a],stone,0,true)}}
+// Continuous stone arches, sea stacks, cliff walls and sheltered cave-like openings.
+for(let i=0;i<5;i++){let x=-430+i*195,z=-445,y=terrain(x,z);part('stoneArch',ident(),[x,y-3,z],[36,45,33],[0,rand(-.35,.35),0],stone,0,true)}
+for(let i=0;i<3;i++){let x=-330+i*300,z=100+i*24,y=terrain(x,z);part('stoneArch',ident(),[x,y-5,z],[35,42,28],[0,rand(-.6,.6),0],stone,0,true)}
+for(let i=0;i<32;i++){let x=-530+i*18,z=-310+S(i*.19)*55,y=terrain(x,z);part('cliffColumn',ident(),[x,y-5,z],[rand(8,17),rand(25,65),rand(9,18)],[0,rand(0,TAU),rand(-.08,.08)],stone,0,true)}
+for(let i=0;i<5;i++){let x=-490+i*240,z=150+S(i)*30;part('rock',ident(),[x,-5,z],[rand(13,22),rand(25,45),rand(12,18)],[0,rand(0,TAU),rand(-.2,.2)],stone,0,true)}
+// Two enormous ancient trees with buttress roots and hanging luminous vines.
+for(let [x,z,h] of [[-65,-150,77],[72,-205,91]]){let y=terrain(x,z);tree(x,y,z,h,1);let root=tr(x,y,z);for(let j=0;j<11;j++){let a=j*TAU/11;segment(root,[0,h*.10,0],[C(a)*h*.24,-1,S(a)*h*.24],h*.055,h*.055,bark,0,true);for(let k=0;k<3;k++)part('fern',root,[C(a)*h*.19,0,S(a)*h*.19],[5,5,6],[-.9,a+k,0],moss,.05,true)}}
+
 // Hand-composed near-field groves and cliff silhouettes.
 for(let i=0;i<54;i++){let a=rand(0,TAU),r=rand(23,155),x=C(a)*r,z=-65+S(a)*r,y=terrain(x,z);if(y>7)tree(x,y,z,rand(16,42),i%6===0?1:0)}
 for(let i=0;i<410;i++){let a=rand(0,TAU),r=Math.sqrt(rnd())*175,x=C(a)*r,z=-65+S(a)*r,y=terrain(x,z);if(y<2)continue;let root=mm(tr(x,y+.02,z),ry(rand(0,TAU))),h=rand(.45,2.0);for(let j=0;j<5;j++){let ang=j*TAU/5;part('frond',root,[0,0,0],[h,h,h],[rand(-1.1,-.5),ang,0],j%3===0?hex('78936a'):hex('386c4b'),0,true)}if(i%9===0){let c=i%2?pink:glow;for(let j=0;j<7;j++)part('petal',root,[0,h*.14,0],[h*.75,h*.75,h*.75],[-.42,j*TAU/7,0],c,.5,true)}}
 for(let j=0;j<37;j++){let x=-370+j*20,z=-230+S(j*.36)*55,y=terrain(x,z);part('rock',ident(),[x,y+rand(8,19),z],[rand(7,14),rand(16,39),rand(8,19)],[rand(-.12,.12),rand(0,TAU),rand(-.23,.23)],stone,0,true)}
 // Sea fans and ribbon kelp at the accessible reef.
 for(let j=0;j<140;j++){let x=130+rand(-110,110),z=245+rand(-100,100),y=terrain(x,z);if(y>-2)continue;let r=tr(x,y,z),h=rand(1.8,7);for(let k=0;k<4;k++)part('frond',r,[0,0,0],[h*.7,h,h],[-1.1,k*TAU/4+rand(-.3,.3),0],k%2?hex('4d9d79'):hex('7c587d'),.10,true);if(j%5===0)coral(x,y,z,h*.75)}
-function effects(t){for(const [x,y,z,h]of falls){for(let j=0;j<5;j++){let dx=(j-2)*1.1;segment(ident(),[x+dx,y,z],[x+dx+.9,y-h*.95,z+1.8],.42,.57,hex('b8e9ea'),.10)}for(let j=0;j<10;j++){let f=(t*.32+j*.099)%1;part('ball',ident(),[x+S(j*7+t)*1.8,y-f*h,z+C(j*4)*1.2],[.32,1.9,.32],[0,0,0],glow,.45)}}}
+// Diverse flowers, spiral fronds, grass tufts and tide-pool vegetation.
+for(let i=0;i<290;i++){let x=rand(-190,190),z=rand(-280,20),y=terrain(x,z);if(y<3)continue;let s=rand(.7,2.8),r=mm(tr(x,y,z),ry(rand(0,TAU)));for(let j=0;j<4;j++)part('fern',r,[0,0,0],[s,s,s],[-.8,j*PI*.5,0],j%2?leaf:moss,.035,true);if(i%6===0){segment(r,[0,0,0],[0,s*.72,0],s*.055,s*.055,bark,0,true);part('flowerCup',r,[0,s*.72,0],[s*.55,s*.7,s*.55],[0,0,0],i%2?purple:pink,.48,true)}}
+for(let i=0;i<130;i++){let x=rand(-260,260),z=rand(75,245),y=terrain(x,z);if(y<-1&&y>-32){let h=rand(2,8),r=tr(x,y,z);for(let j=0;j<3;j++)part('ribbon',r,[j*.25,0,0],[h*.65,h,h*.4],[0,j*2.1,0],j%2?hex('467963'):hex('8b426e'),.14,true);if(i%7===0)part('flowerCup',r,[0,.3,0],[h*.3,h*.45,h*.3],[0,0,0],glow,.4,true)}}
+const ambientSeeds=Array.from({length:230},()=>[rand(-1,1),rand(-1,1),rand(-1,1),rand(0,TAU)]);
+function effects(t){for(const [x,y,z,h]of falls){part('waterfall',ident(),[x,y,z],[6,h*.98,5],[0,.2,0],hex('b8e9ea'),.18);for(let j=0;j<10;j++){let f=(t*.32+j*.099)%1;part('ball',ident(),[x+S(j*7+t)*1.8,y-f*h,z+C(j*4)*1.2],[.32,1.9,.32],[0,0,0],glow,.45)}}}
+
+function ambientEffects(t,cam,day,weather){let p=cam.p,wet=weather==='rain'||weather==='storm',under=p[1]<0;let count=wet?190:under?80:day<.45?110:55;for(let i=0;i<count;i++){let a=ambientSeeds[i],r=wet?32:24,x=p[0]+a[0]*r+S(t*.25+a[3])*3,z=p[2]+a[2]*r+C(t*.18+a[3])*3,y=p[1]+(wet?((a[1]*14-t*16)%28+28)%28-14:a[1]*12+S(t*.7+a[3])*1.8);if(wet&&!under){part('spore',ident(),[x,y,z],[.018,.38,.018],[0,0,.12],hex('93b6cc'),.12)}else if(y>terrain(x,z)){let k=under?.035:.035+.025*S(a[3]+t);part('spore',ident(),[x,y,z],[k,k*(under?1.4:1),k],[0,0,0],under?blue:glow,day<.45||under?.95:.18)}}}

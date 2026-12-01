@@ -1,6 +1,6 @@
 # PANDORA GPT — 異星生態漫遊
 
-WebGPU 版 v0.3.0：不需伺服器、CDN 或外部模型的單檔 WebGPU 3D 原型（WebGL2 備援）。概念來自潘朵拉式異星生態，非官方遊戲。
+生態與光影版 v0.4.0：不需伺服器、CDN 或外部模型的單檔 WebGPU 3D 原型（WebGL2 備援）。概念來自潘朵拉式異星生態，非官方遊戲。
 
 線上網址：https://licni.github.io/PANDORA_GPT/ （須完成 Pages 設定及部署）。
 
@@ -24,3 +24,5 @@ WebGPU 版 v0.3.0：不需伺服器、CDN 或外部模型的單檔 WebGPU 3D 原
 `python build.py`，僅需 Python 3，輸出 index.html。
 
 WebGPU 為預設渲染器，支援 HDR 中間緩衝、色調映射、近似 Bloom、植被微風動畫。若初始化失敗自動退回 WebGL2；加上 `?renderer=webgl2` 可手動指定。HUD 顯示實際引擎。
+
+T 切換晴朗／霧／雨／雷雨；音效按鈕啟用程序化環境音。WebGPU 新增陰影貼圖、深度遮蔽近似及水面折射。

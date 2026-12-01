@@ -29,3 +29,6 @@
 
 ## v0.3.0 WebGPU
 新增 src/01a_webgpu.js：原生 WGSL、GPU instancing、靜態可見實例快取、HDR rgba16float、色調映射及近似 Bloom。共用地形、物種、AI 與操控。初始化失敗時重建 canvas 並回退 WebGL2。CI 分別要求兩個引擎完成首幀與圖鑑操作。尚無陰影貼圖、GPU AI、真實反射折射；硬體 FPS 未實測。
+
+## v0.4.0
+WebGPU directional depth shadow map with PCF; HDR post-process depth-neighbor AO approximation; water background refraction and analytic sky reflection; weather haze/flash/rain particles; additional cliffs, arches, ancient trees, fern/flower/kelp meshes, spores, continuous waterfall sheets; creature wing ribs, shell, horns, claws, continuous serpent geometry and GPU deformation; basic flock steering and audio ambience. These are approximations, not full volumetric raymarching or physically accurate ocean. Shadow map uses camera-visible instances only; cave collision and individual sculpted models remain incomplete. GPU compute AI and full IK not implemented. Browser CI pending.
