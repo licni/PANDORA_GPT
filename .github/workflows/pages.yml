@@ -40,7 +40,7 @@ jobs:
           path: pandora-smoke.png
           if-no-files-found: ignore
   deploy:
-    needs: build
+    needs: [build, browser-test]
     runs-on: ubuntu-latest
     environment:
       name: github-pages
