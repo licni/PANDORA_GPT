@@ -33,11 +33,12 @@ jobs:
       - run: npm install --no-save playwright
       - run: npx playwright install --with-deps chromium
       - run: node tests/browser-smoke.cjs
+      - run: PANDORA_TEST_RENDERER=webgl2 node tests/browser-smoke.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: pandora-browser-screenshot
-          path: pandora-smoke.png
+          path: pandora-smoke-*.png
           if-no-files-found: ignore
   deploy:
     needs: [build, browser-test]

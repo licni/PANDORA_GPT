@@ -26,3 +26,6 @@
 - 材質分類、噪聲紋理、背光透光近似、光澤、邊緣光、分層霧、波浪細節。尚無真實陰影與 Bloom，翼膜不具真透明混合。
 - 飛行獸、鯨、魟、魚與地面獸採連續輪廓網格；仍有共用骨架、簡化尾部關節、未達概念圖品質。
 - 需以 GitHub Actions Chromium 驗證 Shader；真實顯示卡 FPS 尚未驗證。
+
+## v0.3.0 WebGPU
+新增 src/01a_webgpu.js：原生 WGSL、GPU instancing、靜態可見實例快取、HDR rgba16float、色調映射及近似 Bloom。共用地形、物種、AI 與操控。初始化失敗時重建 canvas 並回退 WebGL2。CI 分別要求兩個引擎完成首幀與圖鑑操作。尚無陰影貼圖、GPU AI、真實反射折射；硬體 FPS 未實測。

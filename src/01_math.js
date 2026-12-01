@@ -1,6 +1,9 @@
 'use strict';
-const $=id=>document.getElementById(id), canvas=$('world'), gl=canvas.getContext('webgl2',{antialias:true,alpha:false});
-if(!gl)throw Error('此裝置不支援 WebGL2。請使用新版瀏覽器及啟用硬體加速。');
+const $=id=>document.getElementById(id);let canvas=$('world'),gl=null,gpu=null,engine='WebGL2';
+const forcedGL=new URLSearchParams(location.search).get('renderer')==='webgl2';
+if(!forcedGL&&navigator.gpu){try{gpu=await initGPU(canvas);engine='WebGPU';}catch(e){console.warn('WebGPU fallback:',e);let replacement=canvas.cloneNode(false);canvas.replaceWith(replacement);canvas=replacement;}}
+if(!gpu){gl=canvas.getContext('webgl2',{antialias:true,alpha:false});if(!gl)throw Error('此裝置不支援 WebGPU 或 WebGL2。');}
+window.__PANDORA_ENGINE=engine;
 const PI=Math.PI,TAU=2*PI,S=Math.sin,C=Math.cos,clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),mix=(a,b,t)=>a+(b-a)*t, smooth=(a,b,x)=>{let t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
 const v=(x=0,y=0,z=0)=>[x,y,z], add=(a,b)=>a.map((x,i)=>x+b[i]),sub=(a,b)=>a.map((x,i)=>x-b[i]),mul=(a,k)=>a.map(x=>x*k),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),len=a=>Math.hypot(...a),unit=a=>mul(a,1/Math.max(len(a),1e-8)),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
 let seed=4271;function rnd(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}const rand=(a,b)=>mix(a,b,rnd());
