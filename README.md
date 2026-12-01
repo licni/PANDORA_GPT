@@ -1,6 +1,6 @@
 # PANDORA GPT — 異星生態漫遊
 
-第一版 v0.1：不需伺服器、CDN 或外部模型的單檔 WebGL2 3D 原型。概念來自潘朵拉式異星生態，非官方遊戲。
+視覺改善版 v0.2.0：不需伺服器、CDN 或外部模型的單檔 WebGL2 3D 原型。概念來自潘朵拉式異星生態，非官方遊戲。
 
 線上網址：https://licni.github.io/PANDORA_GPT/ （須完成 Pages 設定及部署）。
 

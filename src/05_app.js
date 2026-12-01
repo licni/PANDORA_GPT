@@ -1,4 +1,4 @@
-let keys=new Set(),yaw=0,pitch=.08,fov=PI/3,mode='human',active=human,third=false,cam={p:[0,0,0],yaw:0,pitch:0,fov},free=[0,terrain(0,-65)+8,-65],quality=1,timeMode=0,clock=0,lamp=false,frame=0,showNotice=0,last=performance.now(),fps=0,distScale=1,chosen=null;
+let keys=new Set(),yaw=0,pitch=.035,fov=PI/3,mode='human',active=human,third=false,cam={p:[0,0,0],yaw:0,pitch:0,fov},free=[0,terrain(0,-65)+8,-65],quality=1,timeMode=0,clock=0,lamp=false,frame=0,showNotice=0,last=performance.now(),fps=0,distScale=1,chosen=null;
 function notice(s){$('notice').textContent=s;showNotice=3}
 function resize(){let d=Math.min(devicePixelRatio||1,quality===2?1.65:quality===1?1.15:.8);canvas.width=Math.max(1,Math.round(innerWidth*d));canvas.height=Math.max(1,Math.round(innerHeight*d))}
 addEventListener('resize',resize);$('quality').onchange=e=>{quality=+e.target.value;resize()};resize();
