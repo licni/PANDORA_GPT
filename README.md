@@ -28,3 +28,6 @@ WebGPU 為預設渲染器，支援 HDR 中間緩衝、色調映射、近似 Bloo
 T 切換晴朗／霧／雨／雷雨；音效按鈕啟用程序化環境音。WebGPU 新增陰影貼圖、深度遮蔽近似及水面折射。
 
 圖鑑造型版 v0.5.0：按 5 到海岸全景，按 B 選物種化身。
+
+## GLB 模型資產 v0.6.0
+`assets/models/` 包含八個獨立、可編輯的 glTF 2.0 GLB 模型，含頂點色、PBR 材質參數、發光材質、分件旋轉動畫。可用 Blender 匯入。近景自動使用 GLB，遠景保留 LOD。`node tools/export-models.cjs` 可重新輸出，`python build.py` 將 GLB 嵌入單一 HTML。模型是依圖鑑手工設計程序化曲面，尚非完整骨架蒙皮或照片級 4K PBR 貼圖。 

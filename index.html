@@ -5,7 +5,7 @@
 @media(pointer:coarse){#touch{display:block}#hint{bottom:10px;font-size:10px}#brand{left:12px;top:10px;font-size:18px}#stats{top:62px;left:12px;font-size:10px;padding:6px}#toolbar{right:8px;top:8px}#toolbar button{padding:5px 8px;font-size:11px}#panel{top:58px;bottom:16px}}
 </style></head><body>
 <canvas id="world" aria-label="異星三維世界"></canvas>
-<div id="hud"><div id="brand">PANDORA<small>異 星 生 態 漫 遊 / v0.5.0</small></div><div id="stats"></div><div id="toolbar"><button id="book">生物圖鑑 B</button><button id="view">視角 V</button><button id="day">時間 N</button><button id="mapBtn">地圖 M</button><button id="weather">天氣 T</button><button id="sound">音效：關</button><select id="quality" aria-label="畫質"><option value="0">低畫質</option><option value="1" selected>中畫質</option><option value="2">高畫質</option><option value="3">極致</option></select></div><div id="cross"></div><div id="notice"></div><div id="hint">點擊畫面 · WASD 移動 · Shift 加速 · Space / Q 升降 · E 騎乘 · R 化身 · C 自由飛行 · H 隱藏介面</div></div>
+<div id="hud"><div id="brand">PANDORA<small>異 星 生 態 漫 遊 / v0.6.0</small></div><div id="stats"></div><div id="toolbar"><button id="book">生物圖鑑 B</button><button id="view">視角 V</button><button id="day">時間 N</button><button id="mapBtn">地圖 M</button><button id="weather">天氣 T</button><button id="sound">音效：關</button><select id="quality" aria-label="畫質"><option value="0">低畫質</option><option value="1" selected>中畫質</option><option value="2">高畫質</option><option value="3">極致</option></select></div><div id="cross"></div><div id="notice"></div><div id="hint">點擊畫面 · WASD 移動 · Shift 加速 · Space / Q 升降 · E 騎乘 · R 化身 · C 自由飛行 · H 隱藏介面</div></div>
 <div id="panel"><header><h2 id="panelTitle">生物圖鑑</h2><button id="close">關閉</button></header><div id="panelBody"></div></div>
 <div id="touch"><div class="pad"><span></span><button data-key="KeyW">▲</button><span></span><button data-key="KeyA">◀</button><button data-key="KeyS">▼</button><button data-key="KeyD">▶</button></div><div class="actions"><button data-key="Space">上升</button><button data-key="KeyQ">下降</button><button data-key="ShiftLeft">加速</button><button data-action="KeyE">騎乘</button><button data-action="KeyR">化身</button><button data-action="KeyC">自由</button></div></div>
 <button id="restore">顯示介面 H</button><div id="error"></div>
@@ -195,7 +195,7 @@ gridMesh('horn',18,18,(u,w)=>{let a=u*TAU,r=.17*(1-w)**.75+.002;return [r*C(a)+.
 gridMesh('tentacle',12,32,(u,w)=>{let a=u*TAU,r=.05*(1-w)+.004;return [.10*S(w*5)+r*C(a),-w,.065*C(w*6)+r*S(a)]});
 gridMesh('serpentBody',28,72,(u,w)=>{let a=u*TAU,r=(.11*(1-w)**.65+.008)*(.85+.15*S(w*PI));return [r*C(a),r*.78*S(a),-.48+w*1.38,.73+.27*S(w*PI*15)**2,.78+.22*C(a*2)**2,1]});
 gridMesh('shell',36,24,(u,w)=>{let a=u*TAU,b=w*PI*.5,r=S(b);return [r*C(a),C(b)*(.83+.12*S(a*8)*S(b)),r*S(a),.75+.25*C(a*8+b*8)**2,.75+.25*S(a*8)**2,.82+.18*C(b*13)**2]});
-const materialId=name=>name.startsWith('atlas_')?(name.endsWith('_wing')?6:5):name==='terrain'?1:['rock','stoneArch','cliffColumn'].includes(name)||name.startsWith('island')?2:name==='bark'||name==='tube'?3:['foliage','leaf','frond','fern'].includes(name)?4:['raptorBody','whaleBody','fishBody','rayBody','beastBody','beastHead','tailCurve','serpentBody','shell','horn','tentacle'].includes(name)?5:['wing','wingBone','cap','petal','ribbon','tail','flowerCup'].includes(name)?6:name==='waterfall'?7:name==='spore'?8:0;
+const materialId=name=>name.startsWith('asset_')?Number(name.split('_')[1]):name.startsWith('atlas_')?(name.endsWith('_wing')?6:5):name==='terrain'?1:['rock','stoneArch','cliffColumn'].includes(name)||name.startsWith('island')?2:name==='bark'||name==='tube'?3:['foliage','leaf','frond','fern'].includes(name)?4:['raptorBody','whaleBody','fishBody','rayBody','beastBody','beastHead','tailCurve','serpentBody','shell','horn','tentacle'].includes(name)?5:['wing','wingBone','cap','petal','ribbon','tail','flowerCup'].includes(name)?6:name==='waterfall'?7:name==='spore'?8:0;
 function place(name,m,color=[1,1,1],em=0,staticObj=false){let arr=meshes[name][staticObj?'static':'dynamic'];arr.push(...m,...color,em)}
 function part(name,root,p,s,r,color,em=0,stat=false){place(name,mm(root,xf(p,s,r)),color,em,stat)}
 function segment(root,a,b,r1,r2,color,em=0,stat=false){let d=sub(b,a),l=len(d);if(l<.0001)return;let y=unit(d),x=unit(cross(y,Math.abs(y[1])>.9?[0,0,1]:[0,1,0])),z=cross(x,y);let m=[...mul(x,r1),0,...mul(y,l),0,...mul(z,r2),0,...a,1];place(stat&&l>4?'bark':'tube',mm(root,m),color,em,stat)}
@@ -423,6 +423,7 @@ function buildAtlas(s){
 }
 for(let s of species)buildAtlas(s);
 function creature(e,t,rider=false){
+ if(drawAssetCreature(e,t,rider))return;
  let s=e.s,m=atlasModels.get(s.id),k=s.size*e.scale,ph=e.phase;
  if(!m||(e!==active&&len(sub(e.p,cam.p))>Math.max(95,k*12))){legacyCreature(e,t,rider);return}
  let T=s.type,root=mm(tr(...e.p),mm(ry(-e.yaw),mm(rx(e.pitch*.5),mm(rz(e.roll),sc(k,k,k))))),col=m.base,lit=m.accent;
@@ -470,6 +471,40 @@ function creature(e,t,rider=false){
  if(rider){ball([0,h+.20,0],[.052,.09,.045],hex('9bb0ba'));ball([0,h+.32,-.02],[.035,.037,.034],hex('9bb0ba'))}
 }
 
+
+// GLB model pack: actual mesh assets with articulated node groups.
+// build.py embeds the binary pack; GitHub Pages branch builds can fetch it.
+const modelPack=/*MODEL_PACK*/{};
+const modelIDs=['vaerun','veltharon','veyrath','korun','neravi','veilkhar','lumenray','nimbora'];
+const loadedModels=new Map(), modelLoads=new Map();
+window.__PANDORA_MODELS={loaded:[],failed:[]};
+function parseModelGLB(buffer,id){
+ const d=new DataView(buffer);if(d.getUint32(0,true)!==0x46546c67||d.getUint32(4,true)!==2||d.getUint32(8,true)!==buffer.byteLength)throw Error('Invalid GLB '+id);
+ const jsonLen=d.getUint32(12,true),j=JSON.parse(new TextDecoder().decode(new Uint8Array(buffer,20,jsonLen))),bin=28+jsonLen;
+ function read(i){let a=j.accessors[i],v=j.bufferViews[a.bufferView],off=bin+(v.byteOffset||0)+(a.byteOffset||0),n=a.count*({SCALAR:1,VEC2:2,VEC3:3,VEC4:4}[a.type]);if(a.componentType===5126)return new Float32Array(buffer,off,n);if(a.componentType===5125)return new Uint32Array(buffer,off,n);if(a.componentType===5121)return new Uint8Array(buffer,off,n);throw Error('Unsupported accessor');}
+ let result=[];
+ for(let [ni,node] of j.nodes.entries()){if(node.mesh===undefined)continue;let group={name:node.name,pivot:node.translation||[0,0,0],axis:node.extras?.axis||'none',sign:node.extras?.sign||1,parts:[]};
+ for(let [pi,p] of j.meshes[node.mesh].primitives.entries()){let pos=read(p.attributes.POSITION),nor=read(p.attributes.NORMAL),col=read(p.attributes.COLOR_0),ind=read(p.indices),m=j.materials[p.material],mat=m.extras?.renderMaterial||5,name='asset_'+mat+'_'+id+'_'+ni+'_'+pi,v=new Float32Array(pos.length*3);
+ for(let k=0;k<pos.length/3;k++){let a=k*3,c=k*4,o=k*9;v.set([pos[a],pos[a+1],pos[a+2],nor[a],nor[a+1],nor[a+2],col[c]/255,col[c+1]/255,col[c+2]/255],o)}
+ mesh(name,v,ind);group.parts.push({name,em:m.extras?.em||0});
+ }result.push(group);}
+ return result;
+}
+function loadModel(id){if(modelLoads.has(id))return modelLoads.get(id);const p=(async()=>{try{let data;if(modelPack[id]){let s=atob(modelPack[id]);data=Uint8Array.from(s,c=>c.charCodeAt(0)).buffer}else{let response=await fetch('assets/models/'+id+'.glb');if(!response.ok)throw Error('HTTP '+response.status);data=await response.arrayBuffer()}let g=parseModelGLB(data,id);loadedModels.set(id,g);window.__PANDORA_MODELS.loaded.push(id);return true}catch(e){window.__PANDORA_MODELS.failed.push(id);console.warn('GLB fallback',id,e);return false}})();modelLoads.set(id,p);return p;}
+async function loadModelPack(){for(let id of modelIDs)await loadModel(id)}
+function drawAssetCreature(e,t,rider=false){
+ let s=e.s,groups=loadedModels.get(s.id),k=s.size*e.scale,ph=e.phase;if(!groups)return false;
+ if(e!==active&&len(sub(e.p,cam.p))>Math.max(75,k*9))return false;
+ let root=mm(tr(...e.p),mm(ry(-e.yaw),mm(rx(e.pitch*.5),mm(rz(e.roll),sc(k,k,k))))),m=atlasModels.get(s.id);
+ for(let g of groups){let a=0,r=ident();if(g.axis==='z'){let amp=s.type.includes('whale')?.13:air(s.type)?.46:.25;a=S(ph)*amp*g.sign*(g.name.startsWith('wingRear')?.72:1);r=rz(a)}
+ else if(g.axis==='y')r=ry(S(ph*.85)*.23);
+ else if(g.axis==='x'){let q=Number(g.name.slice(4))||0;a=e.speed>.3?S(ph+(q/100)*8+(g.sign<0?PI:0))*.30:0;r=rx(a)}
+ let model=mm(root,mm(tr(...g.pivot),r));for(let p of g.parts)place(p.name,model,[1,1,1],p.em);
+ }
+ if(rider){let h=m?.h||.18;part('ball',root,[0,h+.20,0],[.048,.090,.040],[0,0,0],hex('9bb0ba'));part('ball',root,[0,h+.32,-.02],[.032,.035,.032],[0,0,0],hex('9bb0ba'))}
+ return true;
+}
+
 let weather='clear',audio=null,lastAudio=0;let keys=new Set(),yaw=0,pitch=.035,fov=PI/3,mode='human',active=human,third=false,cam={p:[0,0,0],yaw:0,pitch:0,fov},free=[0,terrain(0,-65)+8,-65],quality=1,timeMode=0,clock=0,lamp=false,frame=0,showNotice=0,last=performance.now(),fps=0,distScale=1,chosen=null;
 function notice(s){$('notice').textContent=s;showNotice=3}
 function resize(){let d=Math.min(devicePixelRatio||1,quality===3?2:quality===2?1.5:quality===1?1.05:.75);canvas.width=Math.max(1,Math.round(innerWidth*d));canvas.height=Math.max(1,Math.round(innerHeight*d))}
@@ -507,6 +542,8 @@ $('weather').onclick=cycleWeather;
 $('sound').onclick=async()=>{if(audio){await audio.ctx.close();audio=null;$('sound').textContent='音效：關';return}let ctx=new (window.AudioContext||window.webkitAudioContext)();let len=ctx.sampleRate*3,buf=ctx.createBuffer(1,len,ctx.sampleRate),a=buf.getChannelData(0),prev=0;for(let i=0;i<len;i++){prev=(prev+.045*(Math.random()*2-1))/1.045; a[i]=prev*.45}let src=ctx.createBufferSource();src.buffer=buf;src.loop=true;let filter=ctx.createBiquadFilter();filter.type='lowpass';filter.frequency.value=850;let gain=ctx.createGain();gain.gain.value=.20;src.connect(filter).connect(gain).connect(ctx.destination);src.start();await ctx.resume();audio={ctx,filter,gain};$('sound').textContent='音效：開'};
 function updateSound(day){if(!audio||clock-lastAudio<.15)return;lastAudio=clock;let wet=weather==='rain'||weather==='storm';audio.filter.frequency.setTargetAtTime(cam.p[1]<0?180:wet?1100:650,audio.ctx.currentTime,.15);audio.gain.gain.setTargetAtTime(wet?.42:cam.p[1]<0?.26:.19,audio.ctx.currentTime,.15)}
 $('book').onclick=()=>togglePanel('book');$('mapBtn').onclick=()=>togglePanel('map');$('view').onclick=()=>action('KeyV');$('day').onclick=()=>action('KeyN');$('restore').onclick=()=>action('KeyH');
+// Load independent GLB assets without preventing the first interactive frame.
+loadModelPack();
 function loop(now){let dt=clamp((now-last)/1000,.001,.05);last=now;clock+=dt;frame++;fps=mix(fps||1/dt,1/dt,.06);let day=timeMode===1?1:timeMode===2?.43:timeMode===3?0:timeMode===4?.3:.48+.48*S(clock*.018+1);for(let m of Object.values(meshes))m.dynamic.length=0;
 updatePlayer(dt,clock);if(frame%5===1)indexFlocks();for(let e of entities)if(e!==active||mode==='free')updateAI(e,dt,clock);camera(dt);effects(clock);ambientEffects(clock,cam,day,weather);updateSound(day);
 let range=[220,390,600,850][quality];for(let e of entities){let dist=len(sub(e.p,cam.p));if(e===active&&mode!=='free'){if(third)creature(e,clock,mode==='mount');continue}if(dist<range+e.s.size*4&&(dist<25+e.s.size*3||dot(unit(sub(e.p,cam.p)),direction(cam.yaw,cam.pitch))>-.12))creature(e,clock)}

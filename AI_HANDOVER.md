@@ -35,3 +35,6 @@ WebGPU directional depth shadow map with PCF; HDR post-process depth-neighbor AO
 
 ## v0.5.0 圖鑑造型重製
 42 種近景曲面模型，依使用者提供的圖鑑設計特徵，遠景保留簡化 LOD。新增浮島、垂直岩柱、海岸發光植物與生物群落。仍為程序化近似，未達概念圖級雕刻及貼圖，瀏覽器畫面尚未驗收。
+
+## v0.6.0 獨立模型資產
+八個 GLB 實體檔與 manifest，匯出器修正邊界法線；含 PBR 材質參數與頂點色，節點旋轉動畫，非蒙皮骨架。04b_assets.js 解析本專案 GLB 子集並上傳現有 WebGPU/WebGL2 mesh API，分件動畫與遊戲控制共用原實體。網頁首次啟動後逐一載入，失敗使用原程序化模型。build.py 內嵌模型；GitHub 原始 index.html 另可由同源 assets 載入。未實作一般 glTF 貼圖／骨架匯入與電影級雕刻。 

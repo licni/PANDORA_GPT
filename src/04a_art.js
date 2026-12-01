@@ -73,6 +73,7 @@ function buildAtlas(s){
 }
 for(let s of species)buildAtlas(s);
 function creature(e,t,rider=false){
+ if(drawAssetCreature(e,t,rider))return;
  let s=e.s,m=atlasModels.get(s.id),k=s.size*e.scale,ph=e.phase;
  if(!m||(e!==active&&len(sub(e.p,cam.p))>Math.max(95,k*12))){legacyCreature(e,t,rider);return}
  let T=s.type,root=mm(tr(...e.p),mm(ry(-e.yaw),mm(rx(e.pitch*.5),mm(rz(e.roll),sc(k,k,k))))),col=m.base,lit=m.accent;

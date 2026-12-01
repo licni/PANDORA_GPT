@@ -20,6 +20,7 @@ jobs:
           python3 build.py
           mkdir -p site
           cp index.html site/
+          cp -r assets site/
           touch site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
