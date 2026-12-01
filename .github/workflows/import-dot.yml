@@ -1,0 +1,100 @@
+name: Import verified DOT asset package
+on:
+  push:
+    branches: [dot-import]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: pandora-dot-import
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Protect newer main changes
+        run: test "$(git rev-parse HEAD)" = "3a095fc400035a1eec3b30ef561f9e4498a289ea"
+      - name: Download approved archive
+        run: |
+          python -m pip install gdown
+          gdown --id 1u_y9ehn9t4ToSQwyulL7KIS72Vd95Q7z --output "$RUNNER_TEMP/pandora.zip"
+          echo "46c5f1ddd5e40407c2301931a7e954b71b32a98d2e9561a7962404228aa20d11  $RUNNER_TEMP/pandora.zip" | sha256sum -c -
+      - name: Validate and extract the approved project
+        run: |
+          python - <<'PY'
+          import os, zipfile, pathlib, shutil, struct
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])
+          dest=root/'dot'
+          with zipfile.ZipFile(root/'pandora.zip') as z:
+              for i in z.infolist():
+                  p=pathlib.PurePosixPath(i.filename)
+                  assert not p.is_absolute() and '..' not in p.parts and p.parts[0]=='PANDORA_GPT'
+                  assert not (i.external_attr>>16)&0o170000==0o120000
+              assert z.testzip() is None
+              z.extractall(dest)
+          src=dest/'PANDORA_GPT'
+          models=list((src/'assets/models').glob('*.glb'))
+          assert len(models)==76, len(models)
+          for p in models:
+              with p.open('rb') as f:
+                  magic,version,size=struct.unpack('<4sII',f.read(12))
+              assert magic==b'glTF' and version==2 and size==p.stat().st_size,p
+              assert size<100_000_000,p
+          for n in ['assets','src','tests','tools']:
+              shutil.copytree(src/n,n,dirs_exist_ok=True)
+          for n in ['.nojekyll','README.md','AI_HANDOVER.md','Start_Pandora.cmd','build.py','index.html']:
+              shutil.copy2(src/n,n)
+          shutil.copy2(src/'.github/workflows/pages.yml','.github/workflows/pages.yml')
+          print('Validated all 76 GLBs, total bytes:',sum(p.stat().st_size for p in models))
+          PY
+          python3 build.py --web
+          node tests/blender-assets.cjs
+          node tests/garden-assets.cjs
+          node tests/world-assets.cjs
+      - name: Commit verified models and web project
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- assets src tests tools .nojekyll README.md AI_HANDOVER.md Start_Pandora.cmd build.py index.html .github/workflows/pages.yml
+          git diff --cached --stat
+          git commit -m "Integrate 76 verified DOT Blender models and web world"
+          git push origin HEAD:main
+          git rev-parse HEAD
+      - name: Prepare Pages artifact
+        run: |
+          mkdir -p site
+          cp index.html site/
+          cp -r assets site/
+          touch site/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/browser-smoke.cjs
+      - run: PANDORA_TEST_RENDERER=webgl2 node tests/browser-smoke.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dot-browser-screenshots
+          path: pandora-smoke-*.png
+          if-no-files-found: ignore
+  deploy:
+    needs: import
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - uses: actions/deploy-pages@v4
+        id: deployment
