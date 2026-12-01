@@ -1,0 +1,74 @@
+[
+  {
+    "id": "vaerun",
+    "bytes": 1615220,
+    "vertices": 32170,
+    "triangles": 58016,
+    "nodes": 7,
+    "animated": 5,
+    "path": "assets/models/vaerun.glb"
+  },
+  {
+    "id": "veltharon",
+    "bytes": 1635496,
+    "vertices": 32564,
+    "triangles": 58784,
+    "nodes": 7,
+    "animated": 5,
+    "path": "assets/models/veltharon.glb"
+  },
+  {
+    "id": "veyrath",
+    "bytes": 973948,
+    "vertices": 19320,
+    "triangles": 35128,
+    "nodes": 7,
+    "animated": 5,
+    "path": "assets/models/veyrath.glb"
+  },
+  {
+    "id": "korun",
+    "bytes": 1862748,
+    "vertices": 37162,
+    "triangles": 67560,
+    "nodes": 7,
+    "animated": 5,
+    "path": "assets/models/korun.glb"
+  },
+  {
+    "id": "neravi",
+    "bytes": 875476,
+    "vertices": 17395,
+    "triangles": 31344,
+    "nodes": 7,
+    "animated": 5,
+    "path": "assets/models/neravi.glb"
+  },
+  {
+    "id": "veilkhar",
+    "bytes": 551216,
+    "vertices": 11232,
+    "triangles": 19008,
+    "nodes": 5,
+    "animated": 3,
+    "path": "assets/models/veilkhar.glb"
+  },
+  {
+    "id": "lumenray",
+    "bytes": 609376,
+    "vertices": 12058,
+    "triangles": 21792,
+    "nodes": 5,
+    "animated": 3,
+    "path": "assets/models/lumenray.glb"
+  },
+  {
+    "id": "nimbora",
+    "bytes": 551216,
+    "vertices": 11232,
+    "triangles": 19008,
+    "nodes": 5,
+    "animated": 3,
+    "path": "assets/models/nimbora.glb"
+  }
+]
