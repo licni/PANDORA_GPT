@@ -40,7 +40,7 @@ function noise(x,z){return S(x*.017+S(z*.013)*1.8)*.5+C(z*.023+S(x*.011)*2)*.3+S
 function terrainBase(x,z){let coast=65+42*S(x*.008)+19*S(x*.023);let land=1-smooth(coast-25,coast+85,z);let hills=30+noise(x,z)*25+95*Math.exp(-((x+250)**2+(z+260)**2)/44000)+125*Math.exp(-((x-270)**2+(z+320)**2)/58000);let canyon=28*Math.exp(-((x-20*S(z*.014))**2)/1100)*smooth(-20,-180,z);let sea=-5-120*smooth(coast,coast+480,z)+noise(x,z)*8;return mix(sea,hills-canyon,land)}
 // Continuous detail shared by the terrain mesh and ground collision.
 function terrain(x,z){let h=terrainBase(x,z),a=smooth(0,12,Math.abs(h)),ridge=1-Math.abs(S(x*.039+S(z*.026)*1.7));return h+a*(noise(x*2.3,z*2.3)*3.8+noise(x*5.1,z*5.1)*.9+ridge*ridge*4.4*smooth(35,90,h))}
-const islands=[[-125,155,-160,59,75],[105,225,-310,85,115],[-285,265,-420,75,103],[300,180,-130,56,83],[-15,340,-560,100,130],[430,310,-470,72,95],[-430,185,15,48,70],[135,118,105,33,47]];
+const islands=[[-125,155,-160,59,75],[105,225,-310,85,115],[-285,265,-420,75,103],[300,180,-130,56,83],[-15,340,-560,100,130],[430,310,-470,72,95],[-430,185,15,48,70],[135,118,105,33,47],[-355,385,-650,64,150],[210,425,-680,76,165],[-565,285,-345,48,116],[520,235,-210,40,95]];
 function islandTop(a,x,z){let d=Math.hypot(x-a[0],z-a[2])/a[3];return a[1]+12*(1-d*d)+noise(x,z)*3}
 function ground(x,z,y=0){let h=terrain(x,z);for(const a of islands)if(Math.hypot(x-a[0],z-a[2])<a[3]*.93&&y> a[1]-9)h=Math.max(h,islandTop(a,x,z));return h}
 
@@ -81,10 +81,10 @@ case 1u:{let grass=smoothstep(.33,.68,d0+detail*.19);let slope=1.-abs(N.y);let m
 case 2u:{let strata=.5+.5*sin(i.pos.y*.43+fb(i.pos*.075)*8.);let crack=pow(1.-abs(2.*noise3(i.pos*vec3f(.16,1.2,.16))-1.),9.);base*=.60+.40*detail+.24*strata;base*=1.-crack*.38;let moss=smoothstep(.45,.82,d0)*smoothstep(.28,.87,N.y);base=mix(base,vec3f(.18,.32,.16),moss*.7);}
 case 3u:{let bark=fb(i.local*vec3f(22,2,22));base*=.50+.7*bark;let streak=pow(.5+.5*sin(atan2(i.local.z,i.local.x)*19.+i.local.y*3.+bark*4.),9.);base*=1.-streak*.28;}
 case 4u:{base*=.63+.45*fine+.18*detail;trans=.32;rough=.85;}
-case 5u:{let stripe=.5+.5*sin(i.local.z*27.+sin(i.local.x*15.+i.local.y*11.)*2.3);base*=.66+.30*stripe+.17*noise3(i.local*95.);pattern=pow(.5+.5*sin(i.local.z*30.+sin(i.local.x*17.)*3.),17.);rough=.42;}
+case 5u:{let stripe=.5+.5*sin(i.local.z*27.+sin(i.local.x*15.+i.local.y*11.)*2.3);let scales=noise3(i.local*145.);let ridges=pow(.5+.5*sin(i.local.z*170.+noise3(i.local*52.)*5.),7.);base*=.79+.17*stripe+.22*scales-.12*ridges;pattern=pow(.5+.5*sin(i.local.z*30.+sin(i.local.x*17.)*3.),17.);rough=.42;}
 case 7u:{let streak=.65+.35*sin(i.local.x*65.+i.local.y*13.+t*9.);base*=streak;trans=.65;rough=.25;}
 case 8u:{base*=1.35;rough=.4;}
-case 6u:{let vein=pow(.5+.5*sin(atan2(i.local.x+.002,i.local.z+.002)*24.+i.local.z*13.),12.);base*=.70+.30*fine+.16*vein;trans=.44;pattern=vein;rough=.44;}
+case 6u:{let vein=pow(.5+.5*sin(atan2(i.local.x+.002,i.local.z+.002)*24.+i.local.z*13.),12.);base*=.70+.30*fine+.16*vein;trans=.68;pattern=vein;rough=.32;}
 default:{base*=.84+.22*fine;}
 }
 let nd=max(0.,dot(N,sun));let hemi=.5+.5*N.y;let ambient=mix(vec3f(.12,.16,.22),vec3f(.40,.49,.46),day)*mix(.52,1.16,hemi);let direct=mix(vec3f(.13,.17,.29),vec3f(1.,.91,.73),day)*nd*shadeShadow(i.pos,N);
@@ -99,7 +99,7 @@ let density=select(.00105+max(0.,1.-(i.pos.y+g.eye.y)/320.)*.00072,.010,under);l
  const skyWGSL=commonWGSL+`
 struct SkyOut{@builtin(position) pos:vec4f,@location(0) uv:vec2f};
 @vertex fn vs(@builtin(vertex_index) id:u32)->SkyOut{var o:SkyOut;let p=vec2f(f32((id<<1u)&2u),f32(id&2u))*2.-1.;o.pos=vec4f(p,0,1);o.uv=p;return o;}
-@fragment fn fs(i:SkyOut)->@location(0) vec4f{let day=g.params.y;let d=normalize(g.forward.xyz+g.right.xyz*i.uv.x*g.right.w*g.forward.w+g.up.xyz*i.uv.y*g.forward.w);let y=max(d.y,0.);if(g.params.z>.5){return vec4f(mix(vec3f(.008,.04,.08),vec3f(.025,.25,.31),y),1.);}let horizon=mix(vec3f(.07,.10,.20),vec3f(.70,.82,.81),day);let zenith=mix(vec3f(.012,.022,.075),vec3f(.10,.34,.59),day);var c=mix(horizon,zenith,pow(y,.45));let sd=max(0.,dot(d,g.sun.xyz));c+=vec3f(1.,.60,.24)*pow(sd,18.)*(.35+day*.25)+vec3f(1.,.9,.65)*pow(sd,1700.)*2.;let planet=normalize(vec3f(-.42,.65,-.72));let pd=dot(d,planet);if(pd>.948){let r=sqrt(max(0.,1.-pd*pd))/.319;let stripe=fb(vec3f(d.x*12.,d.y*45.,2.));let shade=.35+.65*sqrt(max(0.,1.-r*r));c=mix(c,mix(vec3f(.29,.51,.69),vec3f(.85,.88,.83),stripe)*shade,.85);}let star=hash(floor(d*420.));c+=step(.998,star)*pow(1.-day,2.)*1.4;let p=d.xz/max(.15,d.y+.14)*2.8+vec2f(g.params.x*.011,0.);let cl=fb(vec3f(p,2.1));let clouds=smoothstep(.42,.72,cl)*smoothstep(-.04,.14,d.y);let cloudColor=mix(vec3f(.12,.17,.28),vec3f(.91,.94,.91),day);c=mix(c,cloudColor*(.68+.40*fb(vec3f(p+vec2f(.1),2.3))),clouds*.92);c=mix(c,vec3f(.27,.35,.42),g.effects.x*.55);c+=vec3f(.65,.78,1.)*g.effects.y;return vec4f(c,1.);}
+@fragment fn fs(i:SkyOut)->@location(0) vec4f{let day=g.params.y;let d=normalize(g.forward.xyz+g.right.xyz*i.uv.x*g.right.w*g.forward.w+g.up.xyz*i.uv.y*g.forward.w);let y=max(d.y,0.);if(g.params.z>.5){return vec4f(mix(vec3f(.008,.04,.08),vec3f(.025,.25,.31),y),1.);}let horizon=mix(vec3f(.07,.10,.20),vec3f(.61,.78,.94),day);let zenith=mix(vec3f(.012,.022,.075),vec3f(.045,.22,.56),day);var c=mix(horizon,zenith,pow(y,.45));let sd=max(0.,dot(d,g.sun.xyz));c+=vec3f(1.,.60,.24)*pow(sd,18.)*(.35+day*.25)+vec3f(1.,.9,.65)*pow(sd,1700.)*2.;let planet=normalize(vec3f(-.42,.65,-.72));let pd=dot(d,planet);if(pd>.948){let r=sqrt(max(0.,1.-pd*pd))/.319;let stripe=fb(vec3f(d.x*12.,d.y*45.,2.));let shade=.35+.65*sqrt(max(0.,1.-r*r));c=mix(c,mix(vec3f(.29,.51,.69),vec3f(.85,.88,.83),stripe)*shade,.85);}let star=hash(floor(d*420.));c+=step(.998,star)*pow(1.-day,2.)*1.4;let p=d.xz/max(.15,d.y+.14)*2.8+vec2f(g.params.x*.011,0.);let cl=fb(vec3f(p,2.1));let clouds=smoothstep(.42,.72,cl)*smoothstep(-.04,.14,d.y);let cloudColor=mix(vec3f(.12,.17,.28),vec3f(.91,.94,.91),day);c=mix(c,cloudColor*(.68+.40*fb(vec3f(p+vec2f(.1),2.3))),clouds*.92);c=mix(c,vec3f(.27,.35,.42),g.effects.x*.55);c+=vec3f(.65,.78,1.)*g.effects.y;return vec4f(c,1.);}
 `;
  // Render to linear HDR; a second pass performs tone mapping and a bounded glow convolution.
  const postWGSL=`
@@ -230,7 +230,7 @@ place('island'+id,ident(),[1,1,1],0,true);
 for(let j=0;j<30;j++){let t=rand(0,TAU),rr=r*rand(.12,.78),xx=x+C(t)*rr,zz=z+S(t)*rr,yy=islandTop(a,xx,zz);tree(xx,yy,zz,rand(8,21),rnd()<.25?1:0);flora(xx+1,yy,zz,rand(1,3),j%4)}
 for(let j=0;j<7;j++){let t=j*TAU/7,xx=x+C(t)*r*.89,zz=z+S(t)*r*.89;segment(ident(),[xx,y-3,zz],[xx+rand(-4,4),y-h*.55,zz+rand(-4,4)],.7,.7,leaf,.12,true)}
 for(let j=0;j<8;j++){let t=j*TAU/8+rand(-.3,.3),rr=r*rand(.46,.86);part('rock',ident(),[x+C(t)*rr,y-h*rand(.19,.42),z+S(t)*rr],[r*rand(.12,.22),h*rand(.21,.42),r*rand(.13,.25)],[rand(-.22,.22),t,rand(-.35,.35)],stone,0,true)}
-let fx=x+r*.89,fz=z+rand(-.2,.2)*r,fy=y+2;falls.push([fx,fy,fz,Math.max(30,fy-terrain(fx,fz))]);}
+for(let j=0;j<13;j++){let a=j*TAU/13+rand(-.15,.15),rr=r*rand(.55,.88),px=x+C(a)*rr,pz=z+S(a)*rr;part('cliffColumn',ident(),[px,y-h*rand(.65,.98),pz],[r*rand(.07,.14),h*rand(.56,.88),r*rand(.08,.14)],[0,a,rand(-.10,.10)],stone,0,true);if(j%2===0)part('ribbon',ident(),[px,y-h*.45,pz],[3,h*.43,3],[0,a,0],leaf,.12,true)}let fx=x+r*.89,fz=z+rand(-.2,.2)*r,fy=y+2;falls.push([fx,fy,fz,Math.max(30,fy-terrain(fx,fz))]);}
 // Continuous stone arches, sea stacks, cliff walls and sheltered cave-like openings.
 for(let i=0;i<5;i++){let x=-430+i*195,z=-445,y=terrain(x,z);part('stoneArch',ident(),[x,y-3,z],[36,45,33],[0,rand(-.35,.35),0],stone,0,true)}
 for(let i=0;i<3;i++){let x=-330+i*300,z=100+i*24,y=terrain(x,z);part('stoneArch',ident(),[x,y-5,z],[35,42,28],[0,rand(-.6,.6),0],stone,0,true)}
@@ -248,6 +248,10 @@ for(let j=0;j<140;j++){let x=130+rand(-110,110),z=245+rand(-100,100),y=terrain(x
 // Diverse flowers, spiral fronds, grass tufts and tide-pool vegetation.
 for(let i=0;i<290;i++){let x=rand(-190,190),z=rand(-280,20),y=terrain(x,z);if(y<3)continue;let s=rand(.7,2.8),r=mm(tr(x,y,z),ry(rand(0,TAU)));for(let j=0;j<4;j++)part('fern',r,[0,0,0],[s,s,s],[-.8,j*PI*.5,0],j%2?leaf:moss,.035,true);if(i%6===0){segment(r,[0,0,0],[0,s*.72,0],s*.055,s*.055,bark,0,true);part('flowerCup',r,[0,s*.72,0],[s*.55,s*.7,s*.55],[0,0,0],i%2?purple:pink,.48,true)}}
 for(let i=0;i<130;i++){let x=rand(-260,260),z=rand(75,245),y=terrain(x,z);if(y<-1&&y>-32){let h=rand(2,8),r=tr(x,y,z);for(let j=0;j<3;j++)part('ribbon',r,[j*.25,0,0],[h*.65,h,h*.4],[0,j*2.1,0],j%2?hex('467963'):hex('8b426e'),.14,true);if(i%7===0)part('flowerCup',r,[0,.3,0],[h*.3,h*.45,h*.3],[0,0,0],glow,.4,true)}}
+
+// Luminous coastal vegetation composition.
+for(let i=0;i<240;i++){let x=rand(-145,155),z=rand(-25,112),y=terrain(x,z);if(y<2||y>45)continue;let r=mm(tr(x,y,z),ry(rand(0,TAU))),h=rand(.65,3.5),c=i%3===0?hex('dd56d3'):hex('28bde7');for(let j=0;j<5;j++){part('fern',r,[0,.03,0],[h,h,h],[-.65,j*TAU/5,0],j%2?hex('204f35'):hex('568843'),.03,true);if(i%4===0)part('petal',r,[0,h*.20,0],[h*.66,h*.66,h*.66],[-.6,j*TAU/5,0],c,.48,true)}if(i%8===0){segment(r,[0,0,0],[0,h*1.1,0],h*.10,h*.08,hex('8d4760'),.2,true);part('flowerCup',r,[0,h*1.1,0],[h*.7,h*.7,h*.7],[0,0,0],hex('f4a85a'),1.2,true)}}
+
 const ambientSeeds=Array.from({length:230},()=>[rand(-1,1),rand(-1,1),rand(-1,1),rand(0,TAU)]);
 function effects(t){for(const [x,y,z,h]of falls){part('waterfall',ident(),[x,y,z],[6,h*.98,5],[0,.2,0],hex('b8e9ea'),.18);for(let j=0;j<10;j++){let f=(t*.32+j*.099)%1;part('ball',ident(),[x+S(j*7+t)*1.8,y-f*h,z+C(j*4)*1.2],[.32,1.9,.32],[0,0,0],glow,.45)}}}
 
@@ -302,6 +306,20 @@ const air=t=>['fly','float','rayfly','whalefly','serpentfly'].includes(t),sea=t=
 function spawn(s,i){let t=s.type,x=rand(-650,650),z,y;if(air(t)){z=rand(-650,170);y=rand(65,290)+(s.size>20?90:0)}else if(sea(t)){z=rand(190,790);let floor=terrain(x,z);y=t==='seacrab'?floor+s.size*.35:rand(floor+s.size*.45,-s.size*.28);if(s.id.startsWith('abyss')||s.id==='lurserpent'||s.id==='ventcrab')y=Math.max(floor+s.size*.3,-100)}else{z=rand(-650,-25);y=terrain(x,z)}if(s.id==='direhorse'&&i===0){x=10;z=-65;y=terrain(x,z)}if(s.id==='vaerun'&&i===0){x=-16;z=-85;y=terrain(x,z)+12}
 return {s,p:[x,y,z],home:[x,y,z],yaw:rand(0,TAU),pitch:0,roll:0,phase:rand(0,TAU),scale:rand(.85,1.15),speed:0,vel:[0,0,0],state:'漫遊',timer:rand(2,9),target:rand(0,TAU)}}
 for(let s of species)for(let i=0;i<s.count;i++)entities.push(spawn(s,i));
+
+const referenceSites={vaerun:[-25,-95,28],rilak:[-58,-110,62],sylath:[85,-145,105],nemeth:[-82,-185,120],thalor:[150,-215,110],karveth:[-270,-300,75],veltharon:[85,-170,155],nimbora:[-210,-330,235],gravethorn:[-255,-255,80],shadowkel:[-90,-145,48],thraesk:[250,-350,180],skydragon:[-130,-280,170],veyrath:[-32,-115,0],tharel:[38,-85,0],korun:[-54,-60,0],sarnex:[-65,-130,0],neravi:[54,-105,0],urrik:[-12,-72,0],direhorse:[10,-65,0],titan:[-120,-160,0],sailback:[78,-65,0],amphi:[60,85,0],veilkhar:[-90,355,-36],lumenray:[105,260,-20],coralbastion:[150,310,-24],stormdrake:[-130,425,-48],tharak:[-25,295,-28],ribbonfish:[80,245,-13],nayra:[-40,280,-19],kelith:[120,240,-12],glassdrifter:[50,235,-18],zherel:[-80,540,-55],abyssjelly:[80,710,-82],lurserpent:[110,680,-76],reefstalker:[135,245,-10],reefstrider:[120,275,-25],crystalcrab:[105,235,-12]};
+const siteCounts={};
+for(let e of entities){
+ let a=referenceSites[e.s.id],n=siteCounts[e.s.id]||0;
+ siteCounts[e.s.id]=n+1;
+ if(!a||n>=Math.min(e.s.count,Math.max(1,Math.ceil(e.s.count*.6))))continue;
+ let radius=n===0?0:e.s.size>20?65:Math.min(46,8+e.s.size*1.8);
+ let x=a[0]+rand(-radius,radius),z=a[1]+rand(-radius,radius),floor=terrain(x,z),y=floor;
+ if(air(e.s.type))y=floor+a[2]+rand(-5,5);
+ else if(sea(e.s.type))y=Math.max(floor+e.s.size*.25,Math.min(-e.s.size*.15,a[2]+rand(-4,4)));
+ e.p=[x,y,z];e.home=e.p.slice();e.yaw=Math.atan2(x,-z)+PI*.5;e.target=e.yaw;
+}
+
 const human={s:{id:'human',name:'探索者',type:'human',size:1.8,speed:9,color:hex('7398aa')},p:[0,terrain(0,-65),-65],yaw:0,pitch:0,roll:0,phase:0,scale:1,speed:0,vel:[0,0,0],state:'步行'};
 function legacyCreature(e,t,rider=false){let s=e.s,k=s.size*e.scale,T=s.type,col=s.color,lit=col.map((x,i)=>mix(x,glow[i],.52)),dark=col.map(x=>x*.48),p=e.p,ph=e.phase, root=mm(tr(...p),mm(ry(-e.yaw),mm(rx(e.pitch*.5),mm(rz(e.roll),sc(k,k,k)))));
 const ball=(p,sz,c=col,em=0,r=[0,0,0])=>part('ball',root,p,sz,r,c,em),seg=(a,b,r,c=col,em=0)=>segment(root,a,b,r,r,c,em),wing=(p,s,r,c=col,em=.15)=>part('wing',root,p,s,r,c,em);
@@ -406,7 +424,7 @@ function buildAtlas(s){
 for(let s of species)buildAtlas(s);
 function creature(e,t,rider=false){
  let s=e.s,m=atlasModels.get(s.id),k=s.size*e.scale,ph=e.phase;
- if(!m||(e!==active&&len(sub(e.p,cam.p))>Math.max(115,k*17))){legacyCreature(e,t,rider);return}
+ if(!m||(e!==active&&len(sub(e.p,cam.p))>Math.max(95,k*12))){legacyCreature(e,t,rider);return}
  let T=s.type,root=mm(tr(...e.p),mm(ry(-e.yaw),mm(rx(e.pitch*.5),mm(rz(e.roll),sc(k,k,k))))),col=m.base,lit=m.accent;
  const put=(n,p=[0,0,0],sz=[1,1,1],r=[0,0,0],em=.13)=>part(n,root,p,sz,r,[1,1,1],em);
  const ball=(p,sz,c,em=0)=>part('ball',root,p,sz,[0,0,0],c,em);
@@ -466,8 +484,8 @@ function setMode(e,m){if(active!==human&&active!==e){active.home=active.p.slice(
 function aim(mount=false){let d=direction(cam.yaw,cam.pitch),best=null,score=Infinity;for(let e of entities){if(e===active||mount&&!e.s.mount)continue;let p=add(e.p,[0,land(e.s.type)?e.s.size*.32:0,0]),delta=sub(p,cam.p),l=len(delta),a=dot(unit(delta),d);if(l<Math.max(16,e.s.size*1.2)&&mount||a>.94&&l<280){let sc=l*(1-a+.035);if(sc<score){score=sc;best=e}}}return best}
 function release(){let p=mode==='free'?free:active.p;human.p=[p[0],Math.max(0,ground(p[0],p[2],p[1])),p[2]];human.yaw=yaw;human.vel=[0,0,0];setMode(human,'human')}
 function action(code){switch(code){case'KeyT':cycleWeather();break;case'KeyE':if(mode==='mount'){release();break}let a=aim(true);if(a)setMode(a,'mount');else notice('靠近座騎或於圖鑑選擇');break;case'KeyR':let q=aim();if(q)setMode(q,'possess');else notice('瞄準生物或由圖鑑選擇');break;case'KeyC':if(mode==='free'){release();break}free=cam.p.slice();if(active!==human){active.home=active.p.slice();active.state='漫遊'}active=human;mode='free';third=false;notice('自由攝影機');break;case'KeyV':third=!third;break;case'KeyN':timeMode=(timeMode+1)%5;notice(['自動日夜','正午','黃昏','夜晚','清晨'][timeMode]);break;case'KeyF':lamp=!lamp;break;case'KeyH':document.body.classList.toggle('clean');break;case'KeyB':togglePanel('book');break;case'KeyM':togglePanel('map');break;case'KeyX':release();break;default:if(/^Digit[1-9]$/.test(code))jump(+code.slice(-1)-1)}}
-const spots=[['巨木森林',0,-65,20],['浮空群島',40,-220,240],['雲海巨獸',-180,-410,380],['峽谷石橋',0,-390,100],['日落海岸',-120,70,30],['淺海礁群',130,245,-12],['遠洋',-220,500,-25],['深海',80,710,-85],['高空全景',0,60,440]];
-function jump(i){let a=spots[i];if(active!==human)active.home=active.p.slice();active=human;mode='free';free=[a[1],a[3],a[2]];yaw=0;pitch=-.08;third=false;notice(a[0]);closePanel()}
+const spots=[['巨木森林',0,-65,20],['浮空群島',40,-20,160],['雲海巨獸',-180,-410,380],['峽谷石橋',0,-390,100],['異星海岸全景',-120,135,30],['淺海礁群',130,245,-12],['遠洋',-220,500,-25],['深海',80,710,-85],['高空全景',0,60,440]];
+function jump(i){let a=spots[i];if(active!==human)active.home=active.p.slice();active=human;mode='free';free=[a[1],a[3],a[2]];yaw=i===4?.23:0;pitch=i===4?.10:-.08;third=false;notice(a[0]);closePanel()}
 function updatePlayer(dt,t){let f=(keys.has('KeyW')?1:0)-(keys.has('KeyS')?1:0),side=(keys.has('KeyD')?1:0)-(keys.has('KeyA')?1:0),vert=(keys.has('Space')?1:0)-(keys.has('KeyQ')?1:0),boost=keys.has('ShiftLeft')?1.65:keys.has('ControlLeft')?.38:1,d=direction(yaw),r=[C(yaw),0,S(yaw)];if(mode==='free'){let dir=add(add(mul(direction(yaw,pitch),f),mul(r,side)),[0,vert,0]);free=add(free,mul(dir,dt*35*boost));free[0]=clamp(free[0],-860,860);free[2]=clamp(free[2],-860,860);free[1]=clamp(free[1],-145,700);return}
 let e=active,s=e.s,ty=s.type,isAir=air(ty),isSea=sea(ty)&&ty!=='seacrab',isSwim=isSea||((ty==='human'||ty==='amphi')&&terrain(e.p[0],e.p[2])<-1&&e.p[1]<1.5);
 let input=add(mul(d,f),mul(r,side));let speed=s.speed*boost;if(ty==='human')speed=boost>1?10:5.2;let target=mul(unit(input),Math.min(1,len(input))*speed);if(isAir||isSwim){target[1]=vert*speed*.55+(f!==0?S(pitch)*speed*.48:0);if(ty==='float'||ty==='jelly')target=mul(target,.66);e.vel=e.vel.map((x,i)=>mix(x,target[i],Math.min(1,dt*(s.size>20?.7:2.6))));e.p=add(e.p,mul(e.vel,dt));let floor=ground(e.p[0],e.p[2],e.p[1]);if(isAir)e.p[1]=clamp(e.p[1],Math.max(2,floor+s.size*.08),700);else e.p[1]=clamp(e.p[1],Math.min(terrain(e.p[0],e.p[2])+s.size*.18,-.3),s.id==='human'?.5:-.3);e.pitch=mix(e.pitch,clamp(e.vel[1]/Math.max(1,speed),-.6,.6),dt*3);e.roll=mix(e.roll,-side*.32,dt*3)}else{e.vel[0]=mix(e.vel[0],target[0],dt*7);e.vel[2]=mix(e.vel[2],target[2],dt*7);let old=e.p.slice();e.p[0]+=e.vel[0]*dt;e.p[2]+=e.vel[2]*dt;let floor=ground(e.p[0],e.p[2],old[1]);if(ty==='seacrab')floor=terrain(e.p[0],e.p[2]);if(ty!=='human'&&ty!=='amphi'&&ty!=='seacrab'&&floor<0||floor>old[1]+Math.max(1,s.size*.22)){e.p[0]=old[0];e.p[2]=old[2];floor=ground(old[0],old[2],old[1])}if(vert>0&&e.p[1]<=floor+.12)e.vel[1]=4.8;e.vel[1]-=9.8*dt;e.p[1]+=e.vel[1]*dt;if(e.p[1]<floor){e.p[1]=floor;e.vel[1]=0}e.pitch=0;e.roll=0}

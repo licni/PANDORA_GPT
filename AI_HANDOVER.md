@@ -32,3 +32,6 @@
 
 ## v0.4.0
 WebGPU directional depth shadow map with PCF; HDR post-process depth-neighbor AO approximation; water background refraction and analytic sky reflection; weather haze/flash/rain particles; additional cliffs, arches, ancient trees, fern/flower/kelp meshes, spores, continuous waterfall sheets; creature wing ribs, shell, horns, claws, continuous serpent geometry and GPU deformation; basic flock steering and audio ambience. These are approximations, not full volumetric raymarching or physically accurate ocean. Shadow map uses camera-visible instances only; cave collision and individual sculpted models remain incomplete. GPU compute AI and full IK not implemented. Browser CI pending.
+
+## v0.5.0 圖鑑造型重製
+42 種近景曲面模型，依使用者提供的圖鑑設計特徵，遠景保留簡化 LOD。新增浮島、垂直岩柱、海岸發光植物與生物群落。仍為程序化近似，未達概念圖級雕刻及貼圖，瀏覽器畫面尚未驗收。

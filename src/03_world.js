@@ -18,7 +18,7 @@ place('island'+id,ident(),[1,1,1],0,true);
 for(let j=0;j<30;j++){let t=rand(0,TAU),rr=r*rand(.12,.78),xx=x+C(t)*rr,zz=z+S(t)*rr,yy=islandTop(a,xx,zz);tree(xx,yy,zz,rand(8,21),rnd()<.25?1:0);flora(xx+1,yy,zz,rand(1,3),j%4)}
 for(let j=0;j<7;j++){let t=j*TAU/7,xx=x+C(t)*r*.89,zz=z+S(t)*r*.89;segment(ident(),[xx,y-3,zz],[xx+rand(-4,4),y-h*.55,zz+rand(-4,4)],.7,.7,leaf,.12,true)}
 for(let j=0;j<8;j++){let t=j*TAU/8+rand(-.3,.3),rr=r*rand(.46,.86);part('rock',ident(),[x+C(t)*rr,y-h*rand(.19,.42),z+S(t)*rr],[r*rand(.12,.22),h*rand(.21,.42),r*rand(.13,.25)],[rand(-.22,.22),t,rand(-.35,.35)],stone,0,true)}
-let fx=x+r*.89,fz=z+rand(-.2,.2)*r,fy=y+2;falls.push([fx,fy,fz,Math.max(30,fy-terrain(fx,fz))]);}
+for(let j=0;j<13;j++){let a=j*TAU/13+rand(-.15,.15),rr=r*rand(.55,.88),px=x+C(a)*rr,pz=z+S(a)*rr;part('cliffColumn',ident(),[px,y-h*rand(.65,.98),pz],[r*rand(.07,.14),h*rand(.56,.88),r*rand(.08,.14)],[0,a,rand(-.10,.10)],stone,0,true);if(j%2===0)part('ribbon',ident(),[px,y-h*.45,pz],[3,h*.43,3],[0,a,0],leaf,.12,true)}let fx=x+r*.89,fz=z+rand(-.2,.2)*r,fy=y+2;falls.push([fx,fy,fz,Math.max(30,fy-terrain(fx,fz))]);}
 // Continuous stone arches, sea stacks, cliff walls and sheltered cave-like openings.
 for(let i=0;i<5;i++){let x=-430+i*195,z=-445,y=terrain(x,z);part('stoneArch',ident(),[x,y-3,z],[36,45,33],[0,rand(-.35,.35),0],stone,0,true)}
 for(let i=0;i<3;i++){let x=-330+i*300,z=100+i*24,y=terrain(x,z);part('stoneArch',ident(),[x,y-5,z],[35,42,28],[0,rand(-.6,.6),0],stone,0,true)}
@@ -36,6 +36,10 @@ for(let j=0;j<140;j++){let x=130+rand(-110,110),z=245+rand(-100,100),y=terrain(x
 // Diverse flowers, spiral fronds, grass tufts and tide-pool vegetation.
 for(let i=0;i<290;i++){let x=rand(-190,190),z=rand(-280,20),y=terrain(x,z);if(y<3)continue;let s=rand(.7,2.8),r=mm(tr(x,y,z),ry(rand(0,TAU)));for(let j=0;j<4;j++)part('fern',r,[0,0,0],[s,s,s],[-.8,j*PI*.5,0],j%2?leaf:moss,.035,true);if(i%6===0){segment(r,[0,0,0],[0,s*.72,0],s*.055,s*.055,bark,0,true);part('flowerCup',r,[0,s*.72,0],[s*.55,s*.7,s*.55],[0,0,0],i%2?purple:pink,.48,true)}}
 for(let i=0;i<130;i++){let x=rand(-260,260),z=rand(75,245),y=terrain(x,z);if(y<-1&&y>-32){let h=rand(2,8),r=tr(x,y,z);for(let j=0;j<3;j++)part('ribbon',r,[j*.25,0,0],[h*.65,h,h*.4],[0,j*2.1,0],j%2?hex('467963'):hex('8b426e'),.14,true);if(i%7===0)part('flowerCup',r,[0,.3,0],[h*.3,h*.45,h*.3],[0,0,0],glow,.4,true)}}
+
+// Luminous coastal vegetation composition.
+for(let i=0;i<240;i++){let x=rand(-145,155),z=rand(-25,112),y=terrain(x,z);if(y<2||y>45)continue;let r=mm(tr(x,y,z),ry(rand(0,TAU))),h=rand(.65,3.5),c=i%3===0?hex('dd56d3'):hex('28bde7');for(let j=0;j<5;j++){part('fern',r,[0,.03,0],[h,h,h],[-.65,j*TAU/5,0],j%2?hex('204f35'):hex('568843'),.03,true);if(i%4===0)part('petal',r,[0,h*.20,0],[h*.66,h*.66,h*.66],[-.6,j*TAU/5,0],c,.48,true)}if(i%8===0){segment(r,[0,0,0],[0,h*1.1,0],h*.10,h*.08,hex('8d4760'),.2,true);part('flowerCup',r,[0,h*1.1,0],[h*.7,h*.7,h*.7],[0,0,0],hex('f4a85a'),1.2,true)}}
+
 const ambientSeeds=Array.from({length:230},()=>[rand(-1,1),rand(-1,1),rand(-1,1),rand(0,TAU)]);
 function effects(t){for(const [x,y,z,h]of falls){part('waterfall',ident(),[x,y,z],[6,h*.98,5],[0,.2,0],hex('b8e9ea'),.18);for(let j=0;j<10;j++){let f=(t*.32+j*.099)%1;part('ball',ident(),[x+S(j*7+t)*1.8,y-f*h,z+C(j*4)*1.2],[.32,1.9,.32],[0,0,0],glow,.45)}}}
 

@@ -47,6 +47,20 @@ const air=t=>['fly','float','rayfly','whalefly','serpentfly'].includes(t),sea=t=
 function spawn(s,i){let t=s.type,x=rand(-650,650),z,y;if(air(t)){z=rand(-650,170);y=rand(65,290)+(s.size>20?90:0)}else if(sea(t)){z=rand(190,790);let floor=terrain(x,z);y=t==='seacrab'?floor+s.size*.35:rand(floor+s.size*.45,-s.size*.28);if(s.id.startsWith('abyss')||s.id==='lurserpent'||s.id==='ventcrab')y=Math.max(floor+s.size*.3,-100)}else{z=rand(-650,-25);y=terrain(x,z)}if(s.id==='direhorse'&&i===0){x=10;z=-65;y=terrain(x,z)}if(s.id==='vaerun'&&i===0){x=-16;z=-85;y=terrain(x,z)+12}
 return {s,p:[x,y,z],home:[x,y,z],yaw:rand(0,TAU),pitch:0,roll:0,phase:rand(0,TAU),scale:rand(.85,1.15),speed:0,vel:[0,0,0],state:'漫遊',timer:rand(2,9),target:rand(0,TAU)}}
 for(let s of species)for(let i=0;i<s.count;i++)entities.push(spawn(s,i));
+
+const referenceSites={vaerun:[-25,-95,28],rilak:[-58,-110,62],sylath:[85,-145,105],nemeth:[-82,-185,120],thalor:[150,-215,110],karveth:[-270,-300,75],veltharon:[85,-170,155],nimbora:[-210,-330,235],gravethorn:[-255,-255,80],shadowkel:[-90,-145,48],thraesk:[250,-350,180],skydragon:[-130,-280,170],veyrath:[-32,-115,0],tharel:[38,-85,0],korun:[-54,-60,0],sarnex:[-65,-130,0],neravi:[54,-105,0],urrik:[-12,-72,0],direhorse:[10,-65,0],titan:[-120,-160,0],sailback:[78,-65,0],amphi:[60,85,0],veilkhar:[-90,355,-36],lumenray:[105,260,-20],coralbastion:[150,310,-24],stormdrake:[-130,425,-48],tharak:[-25,295,-28],ribbonfish:[80,245,-13],nayra:[-40,280,-19],kelith:[120,240,-12],glassdrifter:[50,235,-18],zherel:[-80,540,-55],abyssjelly:[80,710,-82],lurserpent:[110,680,-76],reefstalker:[135,245,-10],reefstrider:[120,275,-25],crystalcrab:[105,235,-12]};
+const siteCounts={};
+for(let e of entities){
+ let a=referenceSites[e.s.id],n=siteCounts[e.s.id]||0;
+ siteCounts[e.s.id]=n+1;
+ if(!a||n>=Math.min(e.s.count,Math.max(1,Math.ceil(e.s.count*.6))))continue;
+ let radius=n===0?0:e.s.size>20?65:Math.min(46,8+e.s.size*1.8);
+ let x=a[0]+rand(-radius,radius),z=a[1]+rand(-radius,radius),floor=terrain(x,z),y=floor;
+ if(air(e.s.type))y=floor+a[2]+rand(-5,5);
+ else if(sea(e.s.type))y=Math.max(floor+e.s.size*.25,Math.min(-e.s.size*.15,a[2]+rand(-4,4)));
+ e.p=[x,y,z];e.home=e.p.slice();e.yaw=Math.atan2(x,-z)+PI*.5;e.target=e.yaw;
+}
+
 const human={s:{id:'human',name:'探索者',type:'human',size:1.8,speed:9,color:hex('7398aa')},p:[0,terrain(0,-65),-65],yaw:0,pitch:0,roll:0,phase:0,scale:1,speed:0,vel:[0,0,0],state:'步行'};
 function legacyCreature(e,t,rider=false){let s=e.s,k=s.size*e.scale,T=s.type,col=s.color,lit=col.map((x,i)=>mix(x,glow[i],.52)),dark=col.map(x=>x*.48),p=e.p,ph=e.phase, root=mm(tr(...p),mm(ry(-e.yaw),mm(rx(e.pitch*.5),mm(rz(e.roll),sc(k,k,k)))));
 const ball=(p,sz,c=col,em=0,r=[0,0,0])=>part('ball',root,p,sz,r,c,em),seg=(a,b,r,c=col,em=0)=>segment(root,a,b,r,r,c,em),wing=(p,s,r,c=col,em=.15)=>part('wing',root,p,s,r,c,em);

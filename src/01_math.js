@@ -23,6 +23,6 @@ function noise(x,z){return S(x*.017+S(z*.013)*1.8)*.5+C(z*.023+S(x*.011)*2)*.3+S
 function terrainBase(x,z){let coast=65+42*S(x*.008)+19*S(x*.023);let land=1-smooth(coast-25,coast+85,z);let hills=30+noise(x,z)*25+95*Math.exp(-((x+250)**2+(z+260)**2)/44000)+125*Math.exp(-((x-270)**2+(z+320)**2)/58000);let canyon=28*Math.exp(-((x-20*S(z*.014))**2)/1100)*smooth(-20,-180,z);let sea=-5-120*smooth(coast,coast+480,z)+noise(x,z)*8;return mix(sea,hills-canyon,land)}
 // Continuous detail shared by the terrain mesh and ground collision.
 function terrain(x,z){let h=terrainBase(x,z),a=smooth(0,12,Math.abs(h)),ridge=1-Math.abs(S(x*.039+S(z*.026)*1.7));return h+a*(noise(x*2.3,z*2.3)*3.8+noise(x*5.1,z*5.1)*.9+ridge*ridge*4.4*smooth(35,90,h))}
-const islands=[[-125,155,-160,59,75],[105,225,-310,85,115],[-285,265,-420,75,103],[300,180,-130,56,83],[-15,340,-560,100,130],[430,310,-470,72,95],[-430,185,15,48,70],[135,118,105,33,47]];
+const islands=[[-125,155,-160,59,75],[105,225,-310,85,115],[-285,265,-420,75,103],[300,180,-130,56,83],[-15,340,-560,100,130],[430,310,-470,72,95],[-430,185,15,48,70],[135,118,105,33,47],[-355,385,-650,64,150],[210,425,-680,76,165],[-565,285,-345,48,116],[520,235,-210,40,95]];
 function islandTop(a,x,z){let d=Math.hypot(x-a[0],z-a[2])/a[3];return a[1]+12*(1-d*d)+noise(x,z)*3}
 function ground(x,z,y=0){let h=terrain(x,z);for(const a of islands)if(Math.hypot(x-a[0],z-a[2])<a[3]*.93&&y> a[1]-9)h=Math.max(h,islandTop(a,x,z));return h}
